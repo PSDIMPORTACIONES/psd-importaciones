@@ -853,60 +853,85 @@
     });
 
     // 2. Consulta y Sincronización en Tiempo Real con Supabase
-    async function fetchProductsFromSupabase() {
+    let isRealtimeSubscribed = false;
+
+    async function fetchProductsFromSupabase(isBackgroundRefresh = false) {
       if (!productGrid) return;
 
-      // Estado de Carga Limpio mientras llegan los datos
-      productGrid.innerHTML = `
-        <div class="col-span-full py-20 text-center flex flex-col items-center justify-center">
-          <div class="w-10 h-10 border-4 border-brand-red/20 border-t-brand-red rounded-full animate-spin mb-4"></div>
-          <p class="font-heading font-bold text-brand-navy text-base">Cargando catálogo...</p>
-          <p class="text-xs text-brand-gray-500 mt-1">Consultando stock real desde Supabase</p>
-        </div>
-      `;
+      // Estado de Carga Limpio en la carga inicial (no en refrescos de fondo)
+      if (!isBackgroundRefresh && (!PRODUCTS || PRODUCTS.length === 0 || productGrid.children.length === 0)) {
+        productGrid.innerHTML = `
+          <div class="col-span-full py-20 text-center flex flex-col items-center justify-center">
+            <div class="w-10 h-10 border-4 border-brand-red/20 border-t-brand-red rounded-full animate-spin mb-4"></div>
+            <p class="font-heading font-bold text-brand-navy text-base">Cargando catálogo...</p>
+            <p class="text-xs text-brand-gray-500 mt-1">Consultando stock real desde Supabase</p>
+          </div>
+        `;
+      }
 
       if (supabaseClient) {
         try {
+          // Consultar todos los productos ordenados por ID
           const { data, error } = await supabaseClient
             .from('productos')
             .select('*')
-            .eq('activo', true)
             .order('id', { ascending: true });
 
           if (error) {
-            console.info('Aviso Supabase (RLS/Permisos): Mostrando catálogo institucional con fallback.', error.message);
+            console.warn('⚠️ Supabase Error al consultar inventario:', error.message, error);
+            if (error.code === '42501' || (error.message && error.message.includes('permission denied'))) {
+              console.error('👉 PERMISOS SUPABASE: Ejecuta en el SQL Editor de tu proyecto Supabase: GRANT SELECT ON public.productos TO anon;');
+            }
           } else if (data && data.length > 0) {
-            PRODUCTS = data.map(item => ({
+            // Filtrar productos activos de forma flexible (excluye solo si activo es explícitamente false o 0)
+            const activeItems = data.filter(item => item.activo !== false && item.activo !== 0 && item.activo !== 'false');
+            const itemsToRender = activeItems.length > 0 ? activeItems : data;
+
+            PRODUCTS = itemsToRender.map(item => ({
               id: item.id,
-              name: item.nombre || item.name,
+              name: item.nombre || item.name || 'Producto sin nombre',
               category: item.categoria || item.category || 'General',
               price: parseFloat(item.precio || item.price || 0),
               stock: (item.stock !== undefined && item.stock !== null) ? parseInt(item.stock) : 0,
               image: item.imagen || item.image || 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=600&q=80',
-              alt: `${item.nombre || item.name} - PSD Importaciones Ibarra Ecuador`,
+              alt: `${item.nombre || item.name || 'Producto'} - PSD Importaciones Ibarra Ecuador`,
               description: item.descripcion || item.description || '',
               inStock: (item.stock !== undefined && item.stock !== null) ? parseInt(item.stock) > 0 : true
             }));
+            console.log('✅ Inventario sincronizado desde Supabase:', PRODUCTS.length, 'productos cargados.');
           }
 
-          // Escuchar cambios en tiempo real si realtime está activo
-          try {
-            supabaseClient
-              .channel('cambios-stock-productos')
-              .on('postgres_changes', { event: '*', schema: 'public', table: 'productos' }, () => {
-                fetchProductsFromSupabase();
-              })
-              .subscribe();
-          } catch (rtErr) {
-            console.debug('Realtime no habilitado en este proyecto:', rtErr);
-          }
+          // Iniciar listener de tiempo real (Realtime) una sola vez
+          setupRealtimeListener();
 
         } catch (fetchErr) {
-          console.warn('Error conectando a Supabase REST:', fetchErr);
+          console.warn('Error de conexión a Supabase:', fetchErr);
         }
       }
 
       renderProducts();
+    }
+
+    // Configurar canal de cambios en tiempo real en Supabase
+    function setupRealtimeListener() {
+      if (isRealtimeSubscribed || !supabaseClient) return;
+
+      try {
+        supabaseClient
+          .channel('cambios-stock-productos')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'productos' }, (payload) => {
+            console.log('⚡ Cambio de stock detectado en tiempo real desde Supabase:', payload);
+            fetchProductsFromSupabase(true);
+          })
+          .subscribe((status) => {
+            if (status === 'SUBSCRIBED') {
+              isRealtimeSubscribed = true;
+              console.log('🟢 Canal de Supabase Realtime conectado exitosamente.');
+            }
+          });
+      } catch (rtErr) {
+        console.debug('Realtime no soportado o bloqueado:', rtErr);
+      }
     }
 
     // 3. Renderizado del Catálogo de Productos con Stock Dinámico
