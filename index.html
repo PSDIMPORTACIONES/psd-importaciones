@@ -125,6 +125,9 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
+  <!-- Supabase JS Client Oficial CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     /* Estilos personalizados y utilidades visuales */
     body {
@@ -734,19 +737,33 @@
     </a>
   </aside>
 
-  <!-- JavaScript Application Logic -->
+  <!-- JavaScript Application Logic con Integración Supabase -->
   <script>
     /* ==========================================================================
-       PSD IMPORTACIONES - E-COMMERCE CORE APPLICATION
+       PSD IMPORTACIONES - E-COMMERCE CORE & SUPABASE REALTIME
        ========================================================================== */
 
-    // 1. Catálogo de Productos Iniciales Requeridos (Optimizados con Alt SEO Descriptivo)
-    const PRODUCTS = [
+    // Credenciales de Supabase
+    const SUPABASE_URL = 'https://fydstfkoxdksxjzgzgcs.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_TbqodWZZhxkdjCTsDlzjjQ_YZdFnwe7';
+
+    let supabaseClient = null;
+    if (window.supabase && typeof window.supabase.createClient === 'function') {
+      try {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      } catch (err) {
+        console.warn('Error inicializando Supabase Client:', err);
+      }
+    }
+
+    // 1. Catálogo de Productos con Atributos de Stock y Fallback Resiliente
+    let PRODUCTS = [
       {
         id: 1,
         name: "Kit 4 Cámaras Hikvision Full HD + DVR + Instalación",
         category: "Cámaras CCTV",
         price: 299.00,
+        stock: 8, // En stock (>3)
         image: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=600&q=80",
         alt: "Kit de 4 cámaras de seguridad Hikvision Full HD 1080p con grabador DVR e instalación técnica en Ibarra Ecuador",
         description: "Incluye 4 cámaras tipo bala/domo 1080p visión nocturna, grabador DVR 4 canales, disco duro, cableado e instalación técnica profesional.",
@@ -757,6 +774,7 @@
         name: "Cámara Wi-Fi EZVIZ 360° Interior/Exterior",
         category: "Cámaras CCTV",
         price: 55.00,
+        stock: 2, // Últimas unidades (1-3)
         image: "https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=600&q=80",
         alt: "Cámara de seguridad inteligente Wi-Fi EZVIZ 360 grados para interior y exterior con visión nocturna a color",
         description: "Monitoreo inteligente con rotación motorizada de 360°, audio bidireccional, detección de movimiento y visión nocturna a color.",
@@ -767,6 +785,7 @@
         name: "Reloj Biométrico Hikvision Control de Asistencia",
         category: "Software y Facturación",
         price: 145.00,
+        stock: 5, // En stock (>3)
         image: "https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=600&q=80",
         alt: "Reloj biométrico Hikvision para control de asistencia laboral con huella dactilar y tarjeta RFID",
         description: "Lector de huella dactilar y tarjeta RFID con pantalla a color. Exporta reportes a Excel para nómina y control laboral en empresas.",
@@ -777,6 +796,7 @@
         name: "Computadora de Escritorio Core i5 + SSD 512GB",
         category: "Computación",
         price: 480.00,
+        stock: 1, // Últimas unidades (1-3)
         image: "https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=600&q=80",
         alt: "Computadora de escritorio empresarial Core i5 con 16GB RAM y disco sólido SSD 512GB para oficina",
         description: "Ideal para oficina y punto de venta. Procesador Intel Core i5, 16GB RAM DDR4, disco sólido de 512GB ultra rápido y Windows 11.",
@@ -787,6 +807,7 @@
         name: "Sistema de Facturación Electrónica e Inventario PSD",
         category: "Software y Facturación",
         price: 120.00,
+        stock: 15, // En stock (>3)
         image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
         alt: "Sistema de facturación electrónica e inventarios PSD autorizado por el SRI Ecuador para empresas",
         description: "Licencia de software lista para emitir comprobantes autorizados por el SRI. Módulos de ventas, compras, kardex y reportes contables.",
@@ -797,10 +818,11 @@
         name: "Mantenimiento Preventivo y Soporte Técnico Empresarial",
         category: "Computación",
         price: 45.00,
+        stock: 0, // Agotado (=== 0)
         image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80",
         alt: "Servicio de mantenimiento preventivo y soporte técnico informático para computadoras y servidores en Ibarra",
         description: "Limpieza física de componentes, cambio de pasta térmica, optimización de sistema operativo, eliminación de virus y auditoría de red.",
-        inStock: true
+        inStock: false
       }
     ];
 
@@ -825,22 +847,69 @@
 
     // Inicialización al cargar la página
     document.addEventListener('DOMContentLoaded', () => {
-      // Cargar carrito desde LocalStorage si existe
       loadCartFromStorage();
-      
-      // Renderizar catálogo
-      renderProducts();
-
-      // Configurar eventos
       setupEventListeners();
-
-      // Renderizar Lucide Icons
-      if (window.lucide) {
-        window.lucide.createIcons();
-      }
+      fetchProductsFromSupabase();
     });
 
-    // 2. Renderizado del Catálogo de Productos
+    // 2. Consulta y Sincronización en Tiempo Real con Supabase
+    async function fetchProductsFromSupabase() {
+      if (!productGrid) return;
+
+      // Estado de Carga Limpio mientras llegan los datos
+      productGrid.innerHTML = `
+        <div class="col-span-full py-20 text-center flex flex-col items-center justify-center">
+          <div class="w-10 h-10 border-4 border-brand-red/20 border-t-brand-red rounded-full animate-spin mb-4"></div>
+          <p class="font-heading font-bold text-brand-navy text-base">Cargando catálogo...</p>
+          <p class="text-xs text-brand-gray-500 mt-1">Consultando stock real desde Supabase</p>
+        </div>
+      `;
+
+      if (supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient
+            .from('productos')
+            .select('*')
+            .eq('activo', true)
+            .order('id', { ascending: true });
+
+          if (error) {
+            console.info('Aviso Supabase (RLS/Permisos): Mostrando catálogo institucional con fallback.', error.message);
+          } else if (data && data.length > 0) {
+            PRODUCTS = data.map(item => ({
+              id: item.id,
+              name: item.nombre || item.name,
+              category: item.categoria || item.category || 'General',
+              price: parseFloat(item.precio || item.price || 0),
+              stock: (item.stock !== undefined && item.stock !== null) ? parseInt(item.stock) : 0,
+              image: item.imagen || item.image || 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=600&q=80',
+              alt: `${item.nombre || item.name} - PSD Importaciones Ibarra Ecuador`,
+              description: item.descripcion || item.description || '',
+              inStock: (item.stock !== undefined && item.stock !== null) ? parseInt(item.stock) > 0 : true
+            }));
+          }
+
+          // Escuchar cambios en tiempo real si realtime está activo
+          try {
+            supabaseClient
+              .channel('cambios-stock-productos')
+              .on('postgres_changes', { event: '*', schema: 'public', table: 'productos' }, () => {
+                fetchProductsFromSupabase();
+              })
+              .subscribe();
+          } catch (rtErr) {
+            console.debug('Realtime no habilitado en este proyecto:', rtErr);
+          }
+
+        } catch (fetchErr) {
+          console.warn('Error conectando a Supabase REST:', fetchErr);
+        }
+      }
+
+      renderProducts();
+    }
+
+    // 3. Renderizado del Catálogo de Productos con Stock Dinámico
     function renderProducts() {
       if (!productGrid) return;
       
@@ -852,10 +921,12 @@
 
       if (filtered.length === 0) {
         productGrid.innerHTML = `
-          <div class="col-span-full py-12 text-center text-brand-gray-500">
-            No se encontraron productos en esta categoría.
+          <div class="col-span-full py-16 text-center text-brand-gray-500">
+            <i data-lucide="package-search" class="w-10 h-10 mx-auto text-brand-gray-400 mb-2"></i>
+            <p class="font-semibold text-brand-navy">No se encontraron productos en esta categoría.</p>
           </div>
         `;
+        if (window.lucide) window.lucide.createIcons();
         return;
       }
 
@@ -863,13 +934,69 @@
         const card = document.createElement('article');
         card.className = "bg-white rounded-2xl border border-brand-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 flex flex-col group";
         
+        const stockQty = typeof product.stock === 'number' ? product.stock : 0;
+        
+        // 1. Si stock > 3: etiqueta verde "En stock (X disponibles)"
+        // 2. Si stock entre 1 y 3: etiqueta naranja "Últimas X unidades"
+        // 3. Si stock === 0: etiqueta roja "Agotado" y deshabilita el botón "Agregar al carrito"
+        let stockBadgeHtml = '';
+        let buttonActionHtml = '';
+
+        if (stockQty > 3) {
+          stockBadgeHtml = `
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-brand-emerald mb-2 border border-emerald-200/60">
+              <span class="w-2 h-2 rounded-full bg-brand-emerald"></span>
+              <span>En stock (${stockQty} disponibles)</span>
+            </div>
+          `;
+          buttonActionHtml = `
+            <button onclick="addToCart(${product.id})" 
+                    class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-red text-white text-xs font-semibold shadow-sm transition-all active:scale-95 focus:outline-none focus:ring-2 focus:ring-brand-red/30"
+                    aria-label="Agregar ${product.name} al carrito">
+              <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+              <span>Agregar</span>
+            </button>
+          `;
+        } else if (stockQty >= 1 && stockQty <= 3) {
+          stockBadgeHtml = `
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 mb-2 border border-amber-200/60">
+              <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+              <span>Últimas ${stockQty} unidades</span>
+            </div>
+          `;
+          buttonActionHtml = `
+            <button onclick="addToCart(${product.id})" 
+                    class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-red text-white text-xs font-semibold shadow-sm transition-all active:scale-95 focus:outline-none focus:ring-2 focus:ring-brand-red/30"
+                    aria-label="Agregar ${product.name} al carrito">
+              <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+              <span>Agregar</span>
+            </button>
+          `;
+        } else {
+          // stock === 0 (Agotado)
+          stockBadgeHtml = `
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-red-50 text-brand-red mb-2 border border-red-200/60">
+              <span class="w-2 h-2 rounded-full bg-brand-red"></span>
+              <span>Agotado</span>
+            </div>
+          `;
+          buttonActionHtml = `
+            <button disabled 
+                    class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-gray-200 text-brand-gray-400 text-xs font-semibold shadow-none cursor-not-allowed opacity-60"
+                    aria-label="${product.name} agotado">
+              <i data-lucide="x-circle" class="w-4 h-4"></i>
+              <span>Agotado</span>
+            </button>
+          `;
+        }
+
         card.innerHTML = `
           <!-- Imagen del Producto con Alt SEO Descriptivo -->
           <div class="relative aspect-[4/3] bg-brand-gray-100 overflow-hidden">
             <img src="${product.image}" 
                  alt="${product.alt || product.name}" 
                  loading="lazy"
-                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ${stockQty === 0 ? 'grayscale' : ''}">
             <span class="absolute top-3 left-3 bg-brand-navy/90 backdrop-blur-sm text-white text-[11px] font-semibold uppercase px-2.5 py-1 rounded-md tracking-wider">
               ${product.category}
             </span>
@@ -878,11 +1005,8 @@
           <!-- Contenido de la Tarjeta -->
           <div class="p-5 flex-grow flex flex-col justify-between">
             <div>
-              <!-- Estado de Stock -->
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-brand-emerald mb-2">
-                <span class="w-2 h-2 rounded-full bg-brand-emerald"></span>
-                <span>En stock</span>
-              </div>
+              <!-- Estado Dinámico de Stock -->
+              ${stockBadgeHtml}
 
               <!-- Nombre del Producto -->
               <h3 class="font-heading font-bold text-base text-brand-navy leading-snug group-hover:text-brand-red transition-colors line-clamp-2">
@@ -904,12 +1028,7 @@
                 </span>
               </div>
 
-              <button onclick="addToCart(${product.id})" 
-                      class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-red text-white text-xs font-semibold shadow-sm transition-all active:scale-95 focus:outline-none focus:ring-2 focus:ring-brand-red/30"
-                      aria-label="Agregar ${product.name} al carrito">
-                <i data-lucide="shopping-cart" class="w-4 h-4"></i>
-                <span>Agregar</span>
-              </button>
+              ${buttonActionHtml}
             </div>
           </div>
         `;
@@ -917,20 +1036,29 @@
         productGrid.appendChild(card);
       });
 
-      // Refrescar iconos dentro de las tarjetas
       if (window.lucide) {
         window.lucide.createIcons();
       }
     }
 
-    // 3. Lógica del Carrito de Compras
+    // 3. Lógica del Carrito de Compras con Control de Stock
     window.addToCart = function(productId) {
       const product = PRODUCTS.find(p => p.id === productId);
       if (!product) return;
 
+      const availableStock = typeof product.stock === 'number' ? product.stock : 0;
+      if (availableStock <= 0) {
+        alert('Este producto se encuentra agotado actualmente.');
+        return;
+      }
+
       const existingIndex = cart.findIndex(item => item.id === productId);
 
       if (existingIndex > -1) {
+        if (cart[existingIndex].quantity >= availableStock) {
+          alert(`No es posible agregar más unidades. Solo disponemos de ${availableStock} unidad(es) en stock de "${product.name}".`);
+          return;
+        }
         cart[existingIndex].quantity += 1;
       } else {
         cart.push({
@@ -947,6 +1075,14 @@
     window.updateItemQuantity = function(productId, delta) {
       const itemIndex = cart.findIndex(item => item.id === productId);
       if (itemIndex === -1) return;
+
+      const product = PRODUCTS.find(p => p.id === productId);
+      const availableStock = product && typeof product.stock === 'number' ? product.stock : (cart[itemIndex].stock || 0);
+
+      if (delta > 0 && cart[itemIndex].quantity >= availableStock) {
+        alert(`No es posible sumar más unidades. El stock máximo disponible es de ${availableStock} unidad(es).`);
+        return;
+      }
 
       cart[itemIndex].quantity += delta;
 
@@ -996,6 +1132,10 @@
           const itemElement = document.createElement('div');
           itemElement.className = "flex items-center gap-2.5 sm:gap-3 p-3 bg-brand-surface rounded-xl border border-brand-gray-200 overflow-hidden w-full";
           
+          const productInCatalog = PRODUCTS.find(p => p.id === item.id);
+          const maxStock = productInCatalog && typeof productInCatalog.stock === 'number' ? productInCatalog.stock : (item.stock || 0);
+          const reachedMax = item.quantity >= maxStock;
+
           itemElement.innerHTML = `
             <img src="${item.image}" alt="${item.alt || item.name}" class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 object-cover rounded-lg bg-white border border-brand-gray-200">
             
@@ -1003,7 +1143,7 @@
               <h4 class="text-xs font-bold text-brand-navy truncate">${item.name}</h4>
               <p class="text-xs font-semibold text-brand-emerald mt-0.5">$${item.price.toFixed(2)} c/u</p>
               
-              <!-- Selector de Cantidad -->
+              <!-- Selector de Cantidad con Validación de Stock -->
               <div class="flex items-center gap-2 mt-2">
                 <div class="inline-flex items-center border border-brand-gray-300 rounded-lg bg-white overflow-hidden">
                   <button onclick="updateItemQuantity(${item.id}, -1)" 
@@ -1013,7 +1153,8 @@
                   </button>
                   <span class="px-2 text-xs font-semibold text-brand-navy">${item.quantity}</span>
                   <button onclick="updateItemQuantity(${item.id}, 1)" 
-                          class="px-2 py-0.5 text-brand-gray-600 hover:bg-brand-gray-100 transition-colors"
+                          class="px-2 py-0.5 ${reachedMax ? 'text-brand-gray-300 cursor-not-allowed bg-brand-gray-50' : 'text-brand-gray-600 hover:bg-brand-gray-100'} transition-colors"
+                          ${reachedMax ? 'title="Stock máximo disponible alcanzado"' : ''}
                           aria-label="Sumar una unidad">
                     +
                   </button>
@@ -1022,6 +1163,7 @@
                   $${(item.price * item.quantity).toFixed(2)}
                 </span>
               </div>
+              ${reachedMax ? `<p class="text-[10px] text-amber-600 font-medium mt-1">Límite de stock: ${maxStock} disp.</p>` : ''}
             </div>
 
             <button onclick="removeFromCart(${item.id})" 
