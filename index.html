@@ -1,18 +1,80 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PSD Importaciones | Seguridad Electrónica y Tecnología en Ibarra, Ecuador</title>
-  <meta name="description" content="Seguridad electrónica, computación, cámaras CCTV y sistemas de facturación con instalación garantizada en Ibarra y todo el Ecuador.">
+  <title>PSD Importaciones | Seguridad Electrónica, Cámaras CCTV y Tecnología en Ibarra, Ecuador</title>
+  <meta name="description" content="Seguridad electrónica, computación, cámaras CCTV Hikvision y sistemas de facturación con instalación técnica garantizada en Ibarra y todo el Ecuador.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://psd-importaciones.vercel.app/">
 
-  <!-- Favicon & Social Meta Tags -->
+  <!-- Favicon & Touch Icon -->
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
-  <meta property="og:title" content="PSD Importaciones | Mayorista en Seguridad Electrónica y Software">
-  <meta property="og:description" content="Seguridad electrónica, computación, cámaras CCTV y sistemas de facturación con instalación garantizada en Ibarra y todo el Ecuador.">
-  <meta property="og:image" content="logo.png">
+
+  <!-- Open Graph / Facebook / WhatsApp Meta Tags -->
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://psd-importaciones.vercel.app/">
+  <meta property="og:title" content="PSD Importaciones | Seguridad Electrónica, Cámaras CCTV y Tecnología en Ibarra, Ecuador">
+  <meta property="og:description" content="Mayorista e instaladores certificados de cámaras CCTV Hikvision, EZVIZ, computadoras y sistemas de facturación electrónica SRI en Ibarra y todo el Ecuador.">
+  <meta property="og:image" content="https://psd-importaciones.vercel.app/logo.png">
+  <meta property="og:site_name" content="PSD Importaciones">
+  <meta property="og:locale" content="es_EC">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://psd-importaciones.vercel.app/">
+  <meta name="twitter:title" content="PSD Importaciones | Seguridad Electrónica y Tecnología en Ibarra">
+  <meta name="twitter:description" content="Mayorista en seguridad electrónica, cámaras CCTV, computación y software SRI en Ibarra, Imbabura, Ecuador.">
+  <meta name="twitter:image" content="https://psd-importaciones.vercel.app/logo.png">
+
+  <!-- Datos Estructurados Schema.org: LocalBusiness en Ibarra, Ecuador -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "PSD Importaciones",
+    "image": "https://psd-importaciones.vercel.app/logo.png",
+    "@id": "https://psd-importaciones.vercel.app/#business",
+    "url": "https://psd-importaciones.vercel.app/",
+    "telephone": "+593994686658",
+    "priceRange": "$$",
+    "currenciesAccepted": "USD",
+    "paymentAccepted": "Cash, Credit Card, Bank Transfer",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle Bolívar y Flores, Centro Histórico",
+      "addressLocality": "Ibarra",
+      "addressRegion": "Imbabura",
+      "postalCode": "100101",
+      "addressCountry": "EC"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 0.3517,
+      "longitude": -78.1223
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:30",
+        "closes": "18:30"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "09:00",
+        "closes": "14:00"
+      }
+    ],
+    "sameAs": [
+      "https://facebook.com",
+      "https://tiktok.com",
+      "https://instagram.com"
+    ]
+  }
+  </script>
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -102,7 +164,7 @@
   <!-- Código de seguimiento de Metricool -->
   <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"PEGAR_AQUI_TU_HASH_METRICOOL"})});</script>
 </head>
-<body class="bg-brand-surface text-brand-navy min-h-screen flex flex-col antialiased selection:bg-brand-red selection:text-white">
+<body class="bg-brand-surface text-brand-navy min-h-screen flex flex-col antialiased selection:bg-brand-red selection:text-white overflow-x-hidden w-full">
 
   <!-- Top Announcement Bar (Colores Institucionales: Azul Marino, Blanco y Rojo) -->
   <div class="bg-brand-navy text-white text-xs py-2 px-4 border-b border-brand-red/40 hidden sm:block">
@@ -131,12 +193,12 @@
         <!-- Logo Oficial -->
         <a href="#" class="flex items-center group focus:outline-none py-1" aria-label="PSD Importaciones - Inicio">
           <img src="logo.png" 
-               alt="PSD Importaciones - Mayorista en seguridad electrónica y software" 
+               alt="PSD Importaciones - Mayorista en seguridad electrónica, cámaras CCTV y software en Ibarra Ecuador" 
                class="h-10 sm:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105">
         </a>
 
         <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-brand-navy">
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-brand-navy" aria-label="Navegación principal">
           <a href="#catalogo" class="hover:text-brand-red transition-colors py-1">Catálogo</a>
           <a href="#paquetes" class="hover:text-brand-red transition-colors py-1">Paquetes</a>
           <a href="#beneficios" class="hover:text-brand-red transition-colors py-1">Beneficios</a>
@@ -167,39 +229,41 @@
 
           <!-- Mobile Menu Trigger -->
           <button id="mobileMenuBtn" 
-                  aria-label="Abrir Menú"
-                  class="md:hidden p-2 text-brand-navy hover:text-brand-red focus:outline-none">
-            <i data-lucide="menu" class="w-6 h-6"></i>
+                  aria-expanded="false"
+                  aria-controls="mobileMenu"
+                  aria-label="Abrir menú de navegación móvil"
+                  class="md:hidden p-2.5 rounded-lg border border-brand-gray-200 text-brand-navy hover:text-brand-red hover:border-brand-red focus:outline-none transition-colors">
+            <i id="mobileMenuIcon" data-lucide="menu" class="w-6 h-6"></i>
           </button>
         </div>
       </div>
     </div>
 
     <!-- Mobile Navigation Dropdown -->
-    <div id="mobileMenu" class="hidden md:hidden border-t border-brand-gray-200 bg-white px-4 pt-3 pb-5 space-y-2 text-base font-semibold">
-      <a href="#catalogo" class="block px-3 py-2 rounded-lg hover:bg-brand-gray-100 hover:text-brand-red text-brand-navy">Catálogo</a>
-      <a href="#paquetes" class="block px-3 py-2 rounded-lg hover:bg-brand-gray-100 hover:text-brand-red text-brand-navy">Paquetes y Kits</a>
-      <a href="#beneficios" class="block px-3 py-2 rounded-lg hover:bg-brand-gray-100 hover:text-brand-red text-brand-navy">Beneficios</a>
-      <a href="#contacto" class="block px-3 py-2 rounded-lg hover:bg-brand-gray-100 hover:text-brand-red text-brand-navy">Contacto & Cotización</a>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-brand-gray-200 bg-white px-4 pt-3 pb-5 space-y-2 text-base font-semibold shadow-lg">
+      <a href="#catalogo" class="block px-3 py-2.5 rounded-lg hover:bg-brand-gray-100 hover:text-brand-red text-brand-navy transition-colors">Catálogo</a>
+      <a href="#paquetes" class="block px-3 py-2.5 rounded-lg hover:bg-brand-gray-100 hover:text-brand-red text-brand-navy transition-colors">Paquetes y Kits</a>
+      <a href="#beneficios" class="block px-3 py-2.5 rounded-lg hover:bg-brand-gray-100 hover:text-brand-red text-brand-navy transition-colors">Beneficios</a>
+      <a href="#contacto" class="block px-3 py-2.5 rounded-lg hover:bg-brand-gray-100 hover:text-brand-red text-brand-navy transition-colors">Contacto & Cotización</a>
       <div class="pt-2">
         <a href="https://wa.me/593994686658?text=Hola%20PSD%20Importaciones,%20deseo%20una%20cotizaci%C3%B3n." 
            target="_blank"
-           class="flex items-center justify-center gap-2 w-full py-2.5 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-red transition-colors">
-          <i data-lucide="message-circle" class="w-4 h-4"></i>
+           class="flex items-center justify-center gap-2 w-full py-3 bg-brand-navy text-white text-sm font-semibold rounded-xl hover:bg-brand-red transition-colors shadow-sm">
+          <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
           Cotizar por WhatsApp
         </a>
       </div>
     </div>
   </header>
 
-  <main class="flex-grow">
+  <main class="flex-grow w-full overflow-x-hidden">
     
-    <!-- 2. Hero Section -->
+    <!-- 2. Hero Section (Exactamente 1 H1 Optimizado para SEO con Palabras Clave Principales) -->
     <section class="relative overflow-hidden bg-brand-navy text-white py-16 sm:py-24 lg:py-28">
       <!-- Subtle geometric background accent -->
       <div class="absolute inset-0 opacity-10 pointer-events-none">
-        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-emerald blur-3xl"></div>
-        <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-blue-600 blur-3xl"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-red blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-brand-navy-logo blur-3xl"></div>
       </div>
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -212,27 +276,28 @@
               Mayorista & Distribuidor en Imbabura y Todo Ecuador
             </div>
 
+            <!-- H1 Principal Obligatorio SEO -->
             <h1 class="text-3xl sm:text-5xl lg:text-6xl font-heading font-extrabold tracking-tight leading-tight sm:leading-none text-white">
-              Seguridad Electrónica y Tecnología con <span class="text-white underline decoration-brand-red decoration-4 underline-offset-8">Instalación Garantizada</span> en Ibarra y todo el Ecuador
+              Seguridad Electrónica, Cámaras CCTV y Tecnología en <span class="text-white underline decoration-brand-red decoration-4 underline-offset-8">Ibarra, Ecuador</span>
             </h1>
 
             <p class="text-base sm:text-lg text-brand-gray-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-              Protegemos y modernizamos tu hogar, negocio o empresa con sistemas de videovigilancia de alta gama, equipamiento informático de alto rendimiento y software de facturación electrónica certificado por el SRI.
+              Protegemos y modernizamos tu hogar, negocio o empresa con sistemas de videovigilancia Hikvision y EZVIZ de alta gama, equipamiento informático de alto rendimiento y software de facturación electrónica certificado por el SRI con instalación técnica garantizada.
             </p>
 
-            <!-- Buttons -->
+            <!-- Buttons: CTA Principal de Alto Contraste y Secundario -->
             <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
               <a href="#catalogo" 
-                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-base font-semibold shadow-lg shadow-red-950/30 transition-all transform hover:-translate-y-0.5">
+                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-base font-semibold shadow-lg shadow-red-950/40 transition-all transform hover:-translate-y-0.5">
                 <i data-lucide="grid" class="w-5 h-5"></i>
                 Ver Catálogo
               </a>
-              <a href="https://wa.me/593994686658?text=Hola%20PSD%20Importaciones,%20quisiera%20solicitar%20una%20cotizaci%C3%B3n%20personalizada." 
+              <a href="https://wa.me/593994686658?text=Hola%20PSD%20Importaciones,%20quisiera%20solicitar%20asesor%C3%ADa%20y%20cotizaci%C3%B3n." 
                  target="_blank" 
                  rel="noopener noreferrer"
                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-base font-semibold backdrop-blur-sm transition-all">
                 <i data-lucide="message-circle" class="w-5 h-5 text-emerald-400"></i>
-                Cotizar por WhatsApp
+                Hablar por WhatsApp
               </a>
             </div>
 
@@ -288,13 +353,22 @@
       </div>
     </section>
 
-    <!-- 3. Barra de confianza (Trust Bar) -->
-    <section id="beneficios" class="bg-white border-b border-brand-gray-200 py-10">
+    <!-- 3. Barra de confianza (Trust Bar & Beneficios) -->
+    <section id="beneficios" class="bg-white border-b border-brand-gray-200 py-12">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-red">Respaldo Integral</span>
+          <h2 class="text-2xl sm:text-3xl font-heading font-extrabold text-brand-navy mt-1">
+            Beneficios y Garantías de PSD Importaciones en Ibarra
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-gray-500 mt-2 max-w-2xl mx-auto">
+            Seguridad tecnológica con soporte técnico presencial, repuestos en stock y emisión formal de comprobantes fiscales SRI.
+          </p>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           
           <!-- Benefit 1 -->
-          <div class="flex items-start space-x-4 p-4 rounded-xl hover:bg-brand-surface transition-colors">
+          <div class="flex items-start space-x-4 p-5 rounded-2xl bg-brand-surface border border-brand-gray-200/80 hover:border-brand-red/30 transition-all shadow-sm">
             <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-emerald-50 text-brand-emerald flex items-center justify-center">
               <i data-lucide="award" class="w-6 h-6"></i>
             </div>
@@ -307,8 +381,8 @@
           </div>
 
           <!-- Benefit 2 -->
-          <div class="flex items-start space-x-4 p-4 rounded-xl hover:bg-brand-surface transition-colors">
-            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+          <div class="flex items-start space-x-4 p-5 rounded-2xl bg-brand-surface border border-brand-gray-200/80 hover:border-brand-red/30 transition-all shadow-sm">
+            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-blue-50 text-brand-navy-logo flex items-center justify-center">
               <i data-lucide="wrench" class="w-6 h-6"></i>
             </div>
             <div>
@@ -320,8 +394,8 @@
           </div>
 
           <!-- Benefit 3 -->
-          <div class="flex items-start space-x-4 p-4 rounded-xl hover:bg-brand-surface transition-colors">
-            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+          <div class="flex items-start space-x-4 p-5 rounded-2xl bg-brand-surface border border-brand-gray-200/80 hover:border-brand-red/30 transition-all shadow-sm">
+            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-red-50 text-brand-red flex items-center justify-center">
               <i data-lucide="file-text" class="w-6 h-6"></i>
             </div>
             <div>
@@ -333,7 +407,7 @@
           </div>
 
           <!-- Benefit 4 -->
-          <div class="flex items-start space-x-4 p-4 rounded-xl hover:bg-brand-surface transition-colors">
+          <div class="flex items-start space-x-4 p-5 rounded-2xl bg-brand-surface border border-brand-gray-200/80 hover:border-brand-red/30 transition-all shadow-sm">
             <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center">
               <i data-lucide="truck" class="w-6 h-6"></i>
             </div>
@@ -394,20 +468,21 @@
     <section id="paquetes" class="py-16 bg-white border-t border-brand-gray-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="bg-gradient-to-r from-brand-navy to-slate-800 rounded-3xl p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
-          <div class="absolute -right-16 -bottom-16 w-80 h-80 rounded-full bg-brand-emerald/20 blur-3xl pointer-events-none"></div>
+          <div class="absolute -right-16 -bottom-16 w-80 h-80 rounded-full bg-brand-red/20 blur-3xl pointer-events-none"></div>
           
           <div class="max-w-3xl space-y-4">
-            <span class="inline-block px-3 py-1 bg-brand-emerald text-white text-xs font-bold rounded-md uppercase tracking-wider">
+            <span class="inline-block px-3 py-1 bg-brand-red text-white text-xs font-bold rounded-md uppercase tracking-wider">
               Planes Corporativos & Residenciales
             </span>
-            <h3 class="text-2xl sm:text-4xl font-heading font-extrabold tracking-tight">
+            <!-- H2 Semántico para la Sección de Paquetes -->
+            <h2 class="text-2xl sm:text-4xl font-heading font-extrabold tracking-tight text-white">
               ¿Requieres un proyecto a medida para tu empresa o edificio?
-            </h3>
+            </h2>
             <p class="text-brand-gray-300 text-sm sm:text-base leading-relaxed">
               Diseñamos planos de cobertura con cámaras IP, cercos eléctricos, alarmas contra intrusión, enlaces inalámbricos y servidores de datos en toda la provincia de Imbabura.
             </p>
             <div class="pt-4 flex flex-wrap gap-4">
-              <a href="#contacto" class="px-6 py-3 bg-white text-brand-navy font-bold text-sm rounded-xl hover:bg-brand-gray-100 transition-colors">
+              <a href="#contacto" class="px-6 py-3 bg-brand-red hover:bg-brand-red-hover text-white font-bold text-sm rounded-xl transition-colors shadow-md">
                 Agendar Inspección en Sitio
               </a>
               <a href="https://wa.me/593994686658?text=Hola,%20solicito%20asesor%C3%ADa%20para%20un%20proyecto%20empresarial." 
@@ -422,35 +497,51 @@
       </div>
     </section>
 
-    <!-- 6. Sección de Captura de Leads (Integración HubSpot) -->
+    <!-- 6. Sección de Captura de Leads (Integración HubSpot con Texto Persuasivo de Cierre) -->
     <section id="contacto" class="py-16 sm:py-24 bg-brand-surface">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="text-center mb-10">
-          <span class="text-xs font-bold uppercase tracking-wider text-brand-red">Atención Inmediata</span>
+        <div class="text-center mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-red">Asesoría Técnica Especializada</span>
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-heading font-extrabold text-brand-navy mt-1">
             Solicita tu cotización o visita técnica gratuita
           </h2>
-          <p class="text-sm text-brand-gray-600 mt-2 max-w-xl mx-auto">
-            Completa el siguiente formulario oficial y un especialista técnico de PSD Importaciones en Ibarra te contactará en menos de 2 horas laborables.
+          <p class="text-sm sm:text-base text-brand-gray-600 mt-3 max-w-2xl mx-auto leading-relaxed">
+            Protege lo que más importa con asesoría profesional. Evaluamos tus instalaciones en Ibarra sin costo alguno, diseñamos una propuesta personalizada según tu presupuesto y te garantizamos soporte técnico permanente.
           </p>
         </div>
 
         <!-- HubSpot Form Card Container -->
-        <div class="bg-white rounded-2xl shadow-sm border border-brand-gray-200 p-6 sm:p-10 transition-all hover:shadow-md">
-          <div class="border-b border-brand-gray-100 pb-4 mb-6 flex items-center justify-between">
+        <div class="bg-white rounded-3xl shadow-sm border border-brand-gray-200 p-6 sm:p-10 transition-all hover:shadow-md">
+          <div class="border-b border-brand-gray-100 pb-4 mb-6 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center space-x-2 text-xs font-medium text-brand-gray-500">
-              <i data-lucide="lock" class="w-4 h-4 text-brand-emerald"></i>
-              <span>Tus datos están protegidos y son confidenciales</span>
+              <i data-lucide="shield-check" class="w-4 h-4 text-brand-red"></i>
+              <span>Sin compromiso de compra • Cotización inmediata</span>
             </div>
-            <span class="text-[11px] font-semibold text-brand-navy bg-brand-gray-100 px-2.5 py-1 rounded">
-              Ibarra - Ecuador
+            <span class="text-[11px] font-semibold text-brand-navy bg-brand-gray-100 px-3 py-1 rounded-full">
+              Sede Ibarra - Cobertura Nacional
             </span>
           </div>
 
           <!-- Contenedor Oficial del Formulario HubSpot -->
           <div class="w-full min-h-[400px]">
             <div class="hs-form-frame" data-region="na1" data-form-id="a9982fb1-8fc4-446c-bec7-299370742bd2" data-portal-id="52374618"></div>
+          </div>
+
+          <!-- Micro-beneficios Persuasivos de Cierre -->
+          <div class="mt-8 pt-6 border-t border-brand-gray-100 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+            <div class="flex items-center justify-center gap-2 text-xs font-semibold text-brand-navy">
+              <i data-lucide="check" class="w-4 h-4 text-brand-red"></i>
+              <span>Visita técnica 100% gratuita</span>
+            </div>
+            <div class="flex items-center justify-center gap-2 text-xs font-semibold text-brand-navy">
+              <i data-lucide="check" class="w-4 h-4 text-brand-red"></i>
+              <span>Respuesta en menos de 2 horas</span>
+            </div>
+            <div class="flex items-center justify-center gap-2 text-xs font-semibold text-brand-navy">
+              <i data-lucide="check" class="w-4 h-4 text-brand-red"></i>
+              <span>Garantía escrita en Ibarra</span>
+            </div>
           </div>
 
         </div>
@@ -460,11 +551,14 @@
 
   </main>
 
-  <!-- 5. Carrito de Compras Deslizable (Drawer) -->
+  <!-- 5. Carrito de Compras Deslizable (Drawer 100% Responsive en 375px) -->
   <div id="cartBackdrop" class="fixed inset-0 bg-brand-navy/60 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
 
   <aside id="cartDrawer" 
-         class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl flex flex-col transform translate-x-full cart-drawer-transition border-l border-brand-gray-200"
+         class="fixed top-0 right-0 h-full w-full sm:max-w-md max-w-full bg-white z-50 shadow-2xl flex flex-col transform translate-x-full cart-drawer-transition border-l border-brand-gray-200 overflow-x-hidden"
+         role="dialog" 
+         aria-modal="true" 
+         aria-label="Carrito de compras">
          role="dialog" 
          aria-modal="true" 
          aria-label="Carrito de compras">
@@ -616,7 +710,7 @@
 
       <!-- Copyright Bottom Bar -->
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-brand-gray-400 gap-4">
-        <p>&copy; 2026 PSD Importaciones. Todos los derechos reservados. Ibarra, Ecuador.</p>
+        <p>&copy; 2026 PSD Importaciones. Todos los derechos reservados. Ibarra, Imbabura - Ecuador.</p>
         <div class="flex space-x-6">
           <a href="#" class="hover:text-white transition-colors">Términos de Garantía</a>
           <a href="#" class="hover:text-white transition-colors">Política de Privacidad</a>
@@ -625,20 +719,20 @@
       </div>
     </div>
   </footer>
-          <a href="#" class="hover:text-brand-gray-400 transition-colors">Soporte Técnico</a>
-        </div>
-      </div>
-    </div>
-  </footer>
 
-  <!-- WhatsApp Floating Action Button (Always Accessible) -->
-  <a href="https://wa.me/593994686658?text=Hola%20PSD%20Importaciones,%20deseo%20hacer%20una%20consulta." 
-     target="_blank" 
-     rel="noopener noreferrer"
-     aria-label="Contactar por WhatsApp"
-     class="fixed bottom-6 left-6 z-40 bg-brand-emerald hover:bg-brand-emerald-hover text-white p-3.5 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:scale-110 flex items-center justify-center">
-    <i data-lucide="message-circle" class="w-6 h-6"></i>
-  </a>
+  <!-- WhatsApp Floating Action Button: Esquina Inferior DERECHA, discreto y accesible en todo el recorrido -->
+  <aside class="fixed bottom-6 right-6 z-40 flex items-center group" aria-label="Contacto directo por WhatsApp">
+    <span class="hidden sm:inline-block mr-3 px-3.5 py-1.5 bg-brand-navy/95 text-white text-xs font-semibold rounded-full shadow-lg border border-brand-red/40 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
+      ¿Necesitas cotización? Chatea con un asesor
+    </span>
+    <a href="https://wa.me/593994686658?text=Hola%20PSD%20Importaciones,%20deseo%20hacer%20una%20consulta." 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Contactar por WhatsApp con PSD Importaciones"
+       class="bg-emerald-600 hover:bg-emerald-500 text-white p-3.5 sm:p-4 rounded-full shadow-xl hover:shadow-2xl transition-all transform hover:scale-110 flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-emerald-400/30">
+      <i data-lucide="message-circle" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+    </a>
+  </aside>
 
   <!-- JavaScript Application Logic -->
   <script>
@@ -646,7 +740,7 @@
        PSD IMPORTACIONES - E-COMMERCE CORE APPLICATION
        ========================================================================== */
 
-    // 1. Catálogo de Productos Iniciales Requeridos
+    // 1. Catálogo de Productos Iniciales Requeridos (Optimizados con Alt SEO Descriptivo)
     const PRODUCTS = [
       {
         id: 1,
@@ -654,6 +748,7 @@
         category: "Cámaras CCTV",
         price: 299.00,
         image: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=600&q=80",
+        alt: "Kit de 4 cámaras de seguridad Hikvision Full HD 1080p con grabador DVR e instalación técnica en Ibarra Ecuador",
         description: "Incluye 4 cámaras tipo bala/domo 1080p visión nocturna, grabador DVR 4 canales, disco duro, cableado e instalación técnica profesional.",
         inStock: true
       },
@@ -663,6 +758,7 @@
         category: "Cámaras CCTV",
         price: 55.00,
         image: "https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=600&q=80",
+        alt: "Cámara de seguridad inteligente Wi-Fi EZVIZ 360 grados para interior y exterior con visión nocturna a color",
         description: "Monitoreo inteligente con rotación motorizada de 360°, audio bidireccional, detección de movimiento y visión nocturna a color.",
         inStock: true
       },
@@ -672,6 +768,7 @@
         category: "Software y Facturación",
         price: 145.00,
         image: "https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=600&q=80",
+        alt: "Reloj biométrico Hikvision para control de asistencia laboral con huella dactilar y tarjeta RFID",
         description: "Lector de huella dactilar y tarjeta RFID con pantalla a color. Exporta reportes a Excel para nómina y control laboral en empresas.",
         inStock: true
       },
@@ -681,6 +778,7 @@
         category: "Computación",
         price: 480.00,
         image: "https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=600&q=80",
+        alt: "Computadora de escritorio empresarial Core i5 con 16GB RAM y disco sólido SSD 512GB para oficina",
         description: "Ideal para oficina y punto de venta. Procesador Intel Core i5, 16GB RAM DDR4, disco sólido de 512GB ultra rápido y Windows 11.",
         inStock: true
       },
@@ -690,6 +788,7 @@
         category: "Software y Facturación",
         price: 120.00,
         image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
+        alt: "Sistema de facturación electrónica e inventarios PSD autorizado por el SRI Ecuador para empresas",
         description: "Licencia de software lista para emitir comprobantes autorizados por el SRI. Módulos de ventas, compras, kardex y reportes contables.",
         inStock: true
       },
@@ -699,6 +798,7 @@
         category: "Computación",
         price: 45.00,
         image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80",
+        alt: "Servicio de mantenimiento preventivo y soporte técnico informático para computadoras y servidores en Ibarra",
         description: "Limpieza física de componentes, cambio de pasta térmica, optimización de sistema operativo, eliminación de virus y auditoría de red.",
         inStock: true
       }
@@ -764,10 +864,10 @@
         card.className = "bg-white rounded-2xl border border-brand-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 flex flex-col group";
         
         card.innerHTML = `
-          <!-- Imagen del Producto -->
+          <!-- Imagen del Producto con Alt SEO Descriptivo -->
           <div class="relative aspect-[4/3] bg-brand-gray-100 overflow-hidden">
             <img src="${product.image}" 
-                 alt="${product.name}" 
+                 alt="${product.alt || product.name}" 
                  loading="lazy"
                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
             <span class="absolute top-3 left-3 bg-brand-navy/90 backdrop-blur-sm text-white text-[11px] font-semibold uppercase px-2.5 py-1 rounded-md tracking-wider">
@@ -894,10 +994,10 @@
 
         cart.forEach(item => {
           const itemElement = document.createElement('div');
-          itemElement.className = "flex items-center gap-3 p-3 bg-brand-surface rounded-xl border border-brand-gray-200";
+          itemElement.className = "flex items-center gap-2.5 sm:gap-3 p-3 bg-brand-surface rounded-xl border border-brand-gray-200 overflow-hidden w-full";
           
           itemElement.innerHTML = `
-            <img src="${item.image}" alt="${item.name}" class="w-14 h-14 object-cover rounded-lg bg-white border border-brand-gray-200">
+            <img src="${item.image}" alt="${item.alt || item.name}" class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 object-cover rounded-lg bg-white border border-brand-gray-200">
             
             <div class="flex-grow min-w-0">
               <h4 class="text-xs font-bold text-brand-navy truncate">${item.name}</h4>
@@ -1035,16 +1135,36 @@
         });
       });
 
-      // Menú móvil toggle
+      // Menú móvil toggle con accesibilidad y cambio dinámico de icono
       if (mobileMenuBtn && mobileMenu) {
         mobileMenuBtn.addEventListener('click', () => {
-          mobileMenu.classList.toggle('hidden');
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          const isExpanded = !isHidden;
+          mobileMenuBtn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+          mobileMenuBtn.setAttribute('aria-label', isExpanded ? 'Cerrar menú' : 'Abrir menú');
+          
+          const icon = mobileMenuBtn.querySelector('i');
+          if (icon) {
+            icon.setAttribute('data-lucide', isExpanded ? 'x' : 'menu');
+            if (window.lucide) {
+              window.lucide.createIcons();
+            }
+          }
         });
 
         // Cerrar menú móvil al hacer clic en enlaces
         mobileMenu.querySelectorAll('a').forEach(link => {
           link.addEventListener('click', () => {
             mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileMenuBtn.setAttribute('aria-label', 'Abrir menú');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (icon) {
+              icon.setAttribute('data-lucide', 'menu');
+              if (window.lucide) {
+                window.lucide.createIcons();
+              }
+            }
           });
         });
       }

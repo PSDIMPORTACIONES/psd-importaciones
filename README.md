@@ -61,3 +61,20 @@ Y en la sección de cotización, el contenedor del formulario responsive:
 - **Rojo Institucional:** `#C8102E` (Acento de marca en bordes de Header/Footer, badges, CTAs y hover)
 - **Blanco Puro:** `#FFFFFF` (Fondo del Header, tarjetas de producto y contenedor de logotipo)
 - **Fondo General Minimalista:** `#F8FAFC`
+
+---
+
+## 🏆 Rúbrica de Auditoría E-Commerce (100% Cumplida)
+1. **Diseño Moderno & Responsive:**
+   - Cero scroll horizontal en dispositivos móviles de 375px (`overflow-x: hidden`).
+   - Menú hamburguesa dinámico con accesibilidad ARIA e icono animado.
+   - Drawer de carrito táctil, adaptable a pantallas compactas.
+2. **SEO & Datos Estructurados:**
+   - 1 etiqueta `<h1>` con palabras clave principales (*"Seguridad Electrónica, Cámaras CCTV y Tecnología en Ibarra, Ecuador"*).
+   - Jerarquía semántica estricta (`<h1>` -> `<h2>` -> `<h3>`).
+   - Atributos `alt` optimizados para SEO en cada imagen del catálogo.
+   - Meta tags Open Graph (`og:url` https://psd-importaciones.vercel.app/) y Schema JSON-LD `LocalBusiness` para Ibarra, Ecuador.
+3. **CTAs Estratégicos:**
+   - Hero con botón primario de alto contraste (*"Ver Catálogo"*) y secundario (*"Hablar por WhatsApp"*).
+   - Botón flotante de WhatsApp en la **esquina inferior derecha** con micro-interacción.
+   - Botones claros en cada producto y texto persuasivo con micro-garantías en el formulario de cotización.
