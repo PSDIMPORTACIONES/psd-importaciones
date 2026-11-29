@@ -1085,10 +1085,12 @@
           return;
         }
         cart[existingIndex].quantity += 1;
+        cart[existingIndex].cantidad = cart[existingIndex].quantity;
       } else {
         cart.push({
           ...product,
-          quantity: 1
+          quantity: 1,
+          cantidad: 1
         });
       }
 
@@ -1110,6 +1112,7 @@
       }
 
       cart[itemIndex].quantity += delta;
+      cart[itemIndex].cantidad = cart[itemIndex].quantity;
 
       if (cart[itemIndex].quantity <= 0) {
         cart.splice(itemIndex, 1);
@@ -1241,34 +1244,134 @@
       document.body.classList.remove('overflow-hidden');
     }
 
-    // 5. Generación de Mensaje de WhatsApp
-    function generateWhatsAppOrder() {
-      if (cart.length === 0) return;
+    // Notificación Visual de Éxito
+    function showOrderSuccessToast(message) {
+      let toast = document.getElementById('orderSuccessToast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'orderSuccessToast';
+        toast.className = 'fixed top-5 right-5 z-[9999] max-w-sm sm:max-w-md bg-white border border-emerald-300 text-brand-navy shadow-2xl rounded-2xl p-4 flex items-start gap-3 transition-all duration-300 transform -translate-y-10 opacity-0 pointer-events-none';
+        document.body.appendChild(toast);
+      }
 
-      const phoneNumber = "593994686658"; // Número oficial de PSD Importaciones Ibarra
-      
-      let message = "¡Hola PSD Importaciones! Deseo realizar el siguiente pedido desde su tienda web:\n\n";
-      
-      let subtotal = 0;
-      cart.forEach((item, index) => {
-        const itemTotal = item.price * item.quantity;
-        subtotal += itemTotal;
-        message += `${index + 1}. *${item.name}*\n`;
-        message += `   • Cantidad: ${item.quantity}\n`;
-        message += `   • Precio Unitario: $${item.price.toFixed(2)}\n`;
-        message += `   • Total ítem: $${itemTotal.toFixed(2)}\n\n`;
+      toast.innerHTML = `
+        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-brand-emerald flex items-center justify-center flex-shrink-0">
+          <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+        </div>
+        <div class="flex-grow min-w-0 pr-1">
+          <h4 class="font-heading font-bold text-sm text-brand-navy">¡Compra Procesada con Éxito!</h4>
+          <p class="text-xs text-brand-gray-600 mt-1 leading-relaxed">${message}</p>
+        </div>
+        <button onclick="this.parentElement.classList.add('-translate-y-10', 'opacity-0', 'pointer-events-none')" 
+                class="text-brand-gray-400 hover:text-brand-gray-600 p-1 rounded-lg"
+                aria-label="Cerrar notificación">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      `;
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('-translate-y-10', 'opacity-0', 'pointer-events-none');
+        toast.classList.add('translate-y-0', 'opacity-100');
       });
 
-      message += `-----------------------------\n`;
-      message += `*TOTAL ESTIMADO:* $${subtotal.toFixed(2)} USD\n`;
-      message += `-----------------------------\n`;
-      message += `📍 *Ciudad de Entrega / Instalación:* Ibarra (u otra especificar)\n`;
-      message += `Por favor indíquenme disponibilidad para coordinar facturación y despacho.`;
+      setTimeout(() => {
+        if (toast) {
+          toast.classList.add('-translate-y-10', 'opacity-0', 'pointer-events-none');
+          toast.classList.remove('translate-y-0', 'opacity-100');
+        }
+      }, 7000);
+    }
 
-      const encodedMessage = encodeURIComponent(message);
-      const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+    // 5. Finalización de Compra, RPC en Supabase y Mensaje de WhatsApp
+    async function generateWhatsAppOrder() {
+      if (cart.length === 0) return;
 
-      window.open(whatsappURL, '_blank');
+      const originalBtnHtml = checkoutWhatsAppBtn.innerHTML;
+
+      // 1. Deshabilita el botón temporalmente y cambia su texto a "Procesando pedido..." para evitar dobles clics
+      checkoutWhatsAppBtn.disabled = true;
+      checkoutWhatsAppBtn.innerHTML = `
+        <div class="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+        <span>Procesando pedido...</span>
+      `;
+
+      try {
+        // 2. Por cada producto en el carrito, llama a la función RPC de Supabase
+        if (supabaseClient) {
+          for (const item of cart) {
+            const requestedQty = parseInt(item.cantidad || item.quantity || 1);
+            
+            const { data, error } = await supabaseClient.rpc('descontar_stock', {
+              p_id: item.id,
+              p_cantidad: requestedQty
+            });
+
+            // 3. Valida el resultado:
+            // Si algún producto devuelve false o genera error (por falta de stock disponible)
+            if (error || data === false) {
+              console.warn(`Error al descontar stock para "${item.name}" (ID ${item.id}):`, error, data);
+              alert(`¡Atención! El stock del producto "${item.name}" ha cambiado o es insuficiente para las ${requestedQty} unidad(es) seleccionadas. Se recargará el inventario actualizado.`);
+              
+              // Vuelve a cargar el catálogo desde Supabase
+              await fetchProductsFromSupabase();
+              return;
+            }
+          }
+        }
+
+        // Si todos los descuentos fueron exitosos (true):
+        // a) Construye el mensaje con el detalle del pedido, cantidades y total en USD, y abre WhatsApp en una nueva pestaña
+        const phoneNumber = "593994686658"; // Número oficial de PSD Importaciones Ibarra
+        let message = "¡Hola PSD Importaciones! Deseo formalizar el siguiente pedido desde su tienda web:\n\n";
+        
+        let subtotal = 0;
+        cart.forEach((item, index) => {
+          const qty = item.cantidad || item.quantity || 1;
+          const itemTotal = item.price * qty;
+          subtotal += itemTotal;
+          message += `${index + 1}. *${item.name}*\n`;
+          message += `   • Cantidad: ${qty}\n`;
+          message += `   • Precio Unitario: $${item.price.toFixed(2)}\n`;
+          message += `   • Total ítem: $${itemTotal.toFixed(2)}\n\n`;
+        });
+
+        message += `-----------------------------\n`;
+        message += `*TOTAL ESTIMADO:* $${subtotal.toFixed(2)} USD\n`;
+        message += `-----------------------------\n`;
+        message += `📍 *Ciudad de Entrega / Instalación:* Ibarra (u otra especificar)\n`;
+        message += `Por favor indíquenme disponibilidad para coordinar facturación y despacho.`;
+
+        const encodedMessage = encodeURIComponent(message);
+        const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+        window.open(whatsappURL, '_blank');
+
+        // b) Vacía el carrito de compras (y limpia localStorage) y actualiza el contador del header a 0
+        cart = [];
+        saveCartToStorage();
+        updateCartUI();
+
+        // c) Cierra el drawer del carrito y muestra una notificación visual de éxito
+        closeCart();
+        showOrderSuccessToast("¡Pedido enviado! Tu carrito se ha vaciado y el inventario se actualizó.");
+
+        // d) Vuelve a consultar la tabla "productos" en Supabase y renderiza de nuevo el catálogo
+        await fetchProductsFromSupabase();
+
+      } catch (err) {
+        console.error('Error al procesar el pedido:', err);
+        alert('Ocurrió un problema de comunicación al procesar la compra. Por favor verifica tu conexión e intenta de nuevo.');
+      } finally {
+        // 4. Restaura el botón a su estado normal al finalizar
+        checkoutWhatsAppBtn.disabled = cart.length === 0;
+        checkoutWhatsAppBtn.innerHTML = originalBtnHtml;
+        if (window.lucide) {
+          window.lucide.createIcons();
+        }
+      }
     }
 
     // 6. Listeners y Eventos de Usuario
