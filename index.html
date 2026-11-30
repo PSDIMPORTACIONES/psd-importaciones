@@ -834,6 +834,63 @@
     </div>
   </aside>
 
+  <!-- Modal / Lightbox de Ficha Técnica del Producto (Despliegue interactivo al hacer clic en la foto) -->
+  <div id="fichaModalBackdrop" 
+       class="fixed inset-0 bg-brand-navy/85 backdrop-blur-md z-[100] opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-3 sm:p-6" 
+       onclick="closeProductFicha()"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Ficha Técnica Oficial del Producto">
+    <div id="fichaModalContent" 
+         class="relative w-full max-w-2xl bg-brand-navy text-white rounded-3xl border border-cyan-500/40 shadow-2xl overflow-hidden flex flex-col max-h-[92vh] transform scale-95 opacity-0 transition-all duration-300" 
+         onclick="event.stopPropagation()">
+      <!-- Header del Modal -->
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-brand-navy/95">
+        <div class="flex items-center gap-2.5 min-w-0 pr-2">
+          <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 id="fichaModalTitle" class="font-heading font-bold text-sm sm:text-base text-white truncate">Ficha Técnica Oficial</h3>
+            <p class="text-[11px] text-cyan-300 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+              PSD Importaciones • Respaldo Directo en Ibarra
+            </p>
+          </div>
+        </div>
+        <button onclick="closeProductFicha()" 
+                class="p-2 rounded-xl text-brand-gray-400 hover:text-white hover:bg-white/10 transition-colors flex-shrink-0" 
+                aria-label="Cerrar ficha técnica">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Imagen de la Ficha Técnica en Alta Resolución -->
+      <div class="overflow-y-auto p-4 sm:p-6 flex-grow bg-slate-950 flex items-center justify-center custom-scrollbar">
+        <img id="fichaModalImage" 
+             src="" 
+             alt="Ficha técnica de producto PSD Importaciones" 
+             class="w-full h-auto max-h-[68vh] object-contain rounded-xl shadow-lg border border-white/10 transition-transform duration-300">
+      </div>
+
+      <!-- Footer del Modal con Acciones -->
+      <div class="p-4 border-t border-white/10 bg-brand-navy/95 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <button onclick="closeProductFicha()" 
+                class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors text-center order-2 sm:order-1">
+          Cerrar
+        </button>
+        <a id="fichaModalWhatsAppBtn" 
+           href="https://wa.me/593994686658" 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-emerald hover:bg-brand-emerald-hover text-white text-xs font-bold shadow-md transition-all active:scale-95 order-1 sm:order-2 text-center">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Consultar / Cotizar este producto por WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- 8. Footer Corporativo (Colores Institucionales: Azul Marino, Blanco y Rojo) -->
   <footer class="bg-brand-navy text-white border-t-4 border-brand-red pt-16 pb-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1005,6 +1062,16 @@
       4: "img/pc-core-i5.jpg",
       5: "img/software-psd.jpg",
       6: "img/soporte.jpg"
+    };
+
+    // Mapa de Fichas Técnicas Oficiales por ID de Producto
+    const PRODUCT_FICHAS = {
+      1: "img/fichas/ficha-1-kit-hikvision.jpg",
+      2: "img/fichas/ficha-2-camara-ezviz.jpg",
+      3: "img/fichas/ficha-3-biometrico.jpg",
+      4: "img/fichas/ficha-4-pc-core-i5.jpg",
+      5: "img/fichas/ficha-5-software-luna.jpg",
+      6: "img/fichas/ficha-6-soporte.jpg"
     };
 
     // 1. Catálogo de Productos con Atributos de Stock y Fallback Resiliente
@@ -1272,16 +1339,25 @@
         }
 
         card.innerHTML = `
-          <!-- Imagen del Producto con Alt SEO Descriptivo -->
-          <div class="relative aspect-[4/3] bg-brand-gray-100 overflow-hidden">
+          <!-- Imagen del Producto con Alt SEO Descriptivo (Clic para ver Ficha Técnica) -->
+          <div class="relative aspect-[4/3] bg-brand-gray-100 overflow-hidden cursor-pointer group/img" 
+               onclick="openProductFicha(${product.id})" 
+               title="Clic para ver la ficha técnica oficial">
             <img src="${product.image}" 
                  onerror="this.onerror=null; this.src=(PRODUCT_IMAGES && PRODUCT_IMAGES[${product.id}]) ? PRODUCT_IMAGES[${product.id}] : 'img/kit-hikvision.jpg';"
                  alt="${product.alt || product.name}" 
                  loading="lazy"
-                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out ${stockQty === 0 ? 'grayscale' : ''}">
-            <span class="absolute top-3 left-3 bg-brand-navy/90 backdrop-blur-sm text-white text-[11px] font-semibold uppercase px-2.5 py-1 rounded-md tracking-wider">
+                 class="w-full h-full object-cover group-hover/img:scale-110 transition-transform duration-500 ease-out ${stockQty === 0 ? 'grayscale' : ''}">
+            <span class="absolute top-3 left-3 bg-brand-navy/90 backdrop-blur-sm text-white text-[11px] font-semibold uppercase px-2.5 py-1 rounded-md tracking-wider shadow-sm z-10">
               ${product.category}
             </span>
+            <!-- Overlay visual al pasar el cursor sobre la foto -->
+            <div class="absolute inset-0 bg-brand-navy/40 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center p-3 pointer-events-none">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 text-brand-navy text-xs font-bold shadow-lg transform scale-90 group-hover/img:scale-100 transition-transform">
+                <i data-lucide="file-text" class="w-4 h-4 text-brand-red"></i>
+                <span>Ver Ficha Técnica</span>
+              </span>
+            </div>
           </div>
 
           <!-- Contenido de la Tarjeta -->
@@ -1504,6 +1580,54 @@
       document.body.classList.remove('overflow-hidden');
     }
 
+    // 4.1 Control del Modal / Lightbox de Ficha Técnica
+    function openProductFicha(productId) {
+      const fichaSrc = PRODUCT_FICHAS[productId];
+      const product = PRODUCTS.find(p => p.id === productId);
+      const modalBackdrop = document.getElementById('fichaModalBackdrop');
+      const modalContent = document.getElementById('fichaModalContent');
+      const modalImg = document.getElementById('fichaModalImage');
+      const modalTitle = document.getElementById('fichaModalTitle');
+      const waBtn = document.getElementById('fichaModalWhatsAppBtn');
+
+      if (!modalBackdrop || !modalContent || !modalImg) return;
+
+      const titleText = product ? product.name : 'Ficha Técnica Oficial';
+      if (modalTitle) modalTitle.textContent = titleText;
+      modalImg.src = fichaSrc || (PRODUCT_IMAGES[productId] || 'img/kit-hikvision.jpg');
+      modalImg.alt = `Ficha técnica: ${titleText} - PSD Importaciones`;
+
+      if (waBtn && product) {
+        const waMsg = encodeURIComponent(`Hola PSD Importaciones, revisé la ficha técnica de "${product.name}" ($${product.price.toFixed(2)} USD) en su sitio web y deseo cotizarla / más información.`);
+        waBtn.href = `https://wa.me/593994686658?text=${waMsg}`;
+      }
+
+      modalBackdrop.classList.remove('opacity-0', 'pointer-events-none');
+      modalContent.classList.remove('scale-95', 'opacity-0');
+      modalContent.classList.add('scale-100', 'opacity-100');
+      document.body.classList.add('overflow-hidden');
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function closeProductFicha() {
+      const modalBackdrop = document.getElementById('fichaModalBackdrop');
+      const modalContent = document.getElementById('fichaModalContent');
+
+      if (!modalBackdrop || !modalContent) return;
+
+      modalContent.classList.remove('scale-100', 'opacity-100');
+      modalContent.classList.add('scale-95', 'opacity-0');
+      modalBackdrop.classList.add('opacity-0', 'pointer-events-none');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // Exponer globalmente para eventos onclick inline
+    window.openProductFicha = openProductFicha;
+    window.closeProductFicha = closeProductFicha;
+
     // Notificación Visual de Éxito
     function showOrderSuccessToast(message) {
       let toast = document.getElementById('orderSuccessToast');
@@ -1642,10 +1766,11 @@
       cartBackdrop.addEventListener('click', closeCart);
       checkoutWhatsAppBtn.addEventListener('click', generateWhatsAppOrder);
 
-      // Cierre con tecla Escape
+      // Cierre con tecla Escape (Carrito y Ficha Técnica)
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           closeCart();
+          closeProductFicha();
         }
       });
 
