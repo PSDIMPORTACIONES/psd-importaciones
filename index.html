@@ -344,8 +344,8 @@
           <div class="lg:col-span-5 relative flex justify-center">
             <div class="relative w-full max-w-md bg-gradient-to-tr from-brand-gray-800 to-brand-navy p-6 rounded-2xl border border-brand-gray-700 shadow-2xl">
               <div class="aspect-video w-full rounded-xl overflow-hidden bg-brand-gray-900 relative mb-5">
-                <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=80" 
-                     alt="Sistemas de Seguridad Hikvision PSD Importaciones" 
+                <img src="img/kit-4-camaras-hikvision.jpg" 
+                     alt="Sistemas de Seguridad Hikvision PSD Importaciones en Ibarra" 
                      class="w-full h-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-transparent to-transparent flex items-end p-4">
                   <div class="text-white">
@@ -869,6 +869,17 @@
       }
     }
 
+    // Mapa de Imágenes Oficiales del Catálogo de Productos
+    const PRODUCT_IMAGES = {
+      1: "img/kit-4-camaras-hikvision.jpg",
+      2: "img/camara-wifi-ezviz-360.jpg",
+      3: "reloj-biometrico-hikvision.jpg", // también en img/
+      3: "img/reloj-biometrico-hikvision.jpg",
+      4: "img/computadora-escritorio-core-i5.jpg",
+      5: "img/sistema-facturacion-electronica.jpg",
+      6: "img/mantenimiento-soporte-tecnico.jpg"
+    };
+
     // 1. Catálogo de Productos con Atributos de Stock y Fallback Resiliente
     let PRODUCTS = [
       {
@@ -877,7 +888,7 @@
         category: "Cámaras CCTV",
         price: 299.00,
         stock: 8, // En stock (>3)
-        image: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=600&q=80",
+        image: "img/kit-4-camaras-hikvision.jpg",
         alt: "Kit de 4 cámaras de seguridad Hikvision Full HD 1080p con grabador DVR e instalación técnica en Ibarra Ecuador",
         description: "Incluye 4 cámaras tipo bala/domo 1080p visión nocturna, grabador DVR 4 canales, disco duro, cableado e instalación técnica profesional.",
         inStock: true
@@ -888,7 +899,7 @@
         category: "Cámaras CCTV",
         price: 55.00,
         stock: 2, // Últimas unidades (1-3)
-        image: "https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=600&q=80",
+        image: "img/camara-wifi-ezviz-360.jpg",
         alt: "Cámara de seguridad inteligente Wi-Fi EZVIZ 360 grados para interior y exterior con visión nocturna a color",
         description: "Monitoreo inteligente con rotación motorizada de 360°, audio bidireccional, detección de movimiento y visión nocturna a color.",
         inStock: true
@@ -899,7 +910,7 @@
         category: "Software y Facturación",
         price: 145.00,
         stock: 5, // En stock (>3)
-        image: "https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=600&q=80",
+        image: "img/reloj-biometrico-hikvision.jpg",
         alt: "Reloj biométrico Hikvision para control de asistencia laboral con huella dactilar y tarjeta RFID",
         description: "Lector de huella dactilar y tarjeta RFID con pantalla a color. Exporta reportes a Excel para nómina y control laboral en empresas.",
         inStock: true
@@ -910,7 +921,7 @@
         category: "Computación",
         price: 480.00,
         stock: 1, // Últimas unidades (1-3)
-        image: "https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=600&q=80",
+        image: "img/computadora-escritorio-core-i5.jpg",
         alt: "Computadora de escritorio empresarial Core i5 con 16GB RAM y disco sólido SSD 512GB para oficina",
         description: "Ideal para oficina y punto de venta. Procesador Intel Core i5, 16GB RAM DDR4, disco sólido de 512GB ultra rápido y Windows 11.",
         inStock: true
@@ -921,7 +932,7 @@
         category: "Software y Facturación",
         price: 120.00,
         stock: 15, // En stock (>3)
-        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
+        image: "img/sistema-facturacion-electronica.jpg",
         alt: "Sistema de facturación electrónica e inventarios PSD autorizado por el SRI Ecuador para empresas",
         description: "Licencia de software lista para emitir comprobantes autorizados por el SRI. Módulos de ventas, compras, kardex y reportes contables.",
         inStock: true
@@ -932,7 +943,7 @@
         category: "Computación",
         price: 45.00,
         stock: 0, // Agotado (=== 0)
-        image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80",
+        image: "img/mantenimiento-soporte-tecnico.jpg",
         alt: "Servicio de mantenimiento preventivo y soporte técnico informático para computadoras y servidores en Ibarra",
         description: "Limpieza física de componentes, cambio de pasta térmica, optimización de sistema operativo, eliminación de virus y auditoría de red.",
         inStock: false
@@ -1006,7 +1017,11 @@
               category: item.categoria || item.category || 'General',
               price: parseFloat(item.precio || item.price || 0),
               stock: (item.stock !== undefined && item.stock !== null) ? parseInt(item.stock) : 0,
-              image: item.imagen || item.image || 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=600&q=80',
+              image: (item.imagen && !item.imagen.includes('unsplash.com')) 
+                     ? item.imagen 
+                     : (item.image && !item.image.includes('unsplash.com') 
+                        ? item.image 
+                        : (PRODUCT_IMAGES[item.id] || 'img/kit-4-camaras-hikvision.jpg')),
               alt: `${item.nombre || item.name || 'Producto'} - PSD Importaciones Ibarra Ecuador`,
               description: item.descripcion || item.description || '',
               inStock: (item.stock !== undefined && item.stock !== null) ? parseInt(item.stock) > 0 : true
