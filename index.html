@@ -158,6 +158,112 @@
       background: #CBD5E1;
       border-radius: 4px;
     }
+
+    /* Animaciones Atractivas y Efectos de Movimiento */
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+    @keyframes float-slow {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-12px) rotate(0.8deg);
+      }
+    }
+    @keyframes pulse-glow {
+      0%, 100% {
+        box-shadow: 0 0 15px rgba(200, 16, 46, 0.45);
+      }
+      50% {
+        box-shadow: 0 0 35px rgba(200, 16, 46, 0.85), 0 0 10px rgba(255, 255, 255, 0.3);
+      }
+    }
+    @keyframes pulse-cyan {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(6, 182, 212, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 28px rgba(6, 182, 212, 0.75);
+      }
+    }
+    @keyframes shimmer-btn {
+      0% {
+        transform: translateX(-150%) rotate(30deg);
+      }
+      100% {
+        transform: translateX(150%) rotate(30deg);
+      }
+    }
+    @keyframes badge-glow {
+      0%, 100% {
+        opacity: 0.6;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+    }
+
+    .animate-float {
+      animation: float 4s ease-in-out infinite;
+    }
+    .animate-float-slow {
+      animation: float-slow 7s ease-in-out infinite;
+    }
+    .animate-pulse-glow {
+      animation: pulse-glow 3s infinite;
+    }
+    .animate-pulse-cyan {
+      animation: pulse-cyan 3.5s infinite;
+    }
+    .animate-badge-glow {
+      animation: badge-glow 2.5s infinite ease-in-out;
+    }
+
+    /* Brillo Shimmer en botones principales */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 220%;
+      height: 220%;
+      background: linear-gradient(60deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+      transform: rotate(30deg);
+      animation: shimmer-btn 4s infinite linear;
+      pointer-events: none;
+    }
+
+    /* Borde neón con resplandor para portada */
+    .hero-banner-glow {
+      position: relative;
+    }
+    .hero-banner-glow::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 1.5rem;
+      background: linear-gradient(135deg, rgba(200, 16, 46, 0.9), rgba(6, 182, 212, 0.9), rgba(11, 19, 43, 0.9));
+      z-index: -1;
+      opacity: 0.75;
+      filter: blur(12px);
+      transition: all 0.5s ease;
+    }
+    .hero-banner-glow:hover::before {
+      opacity: 1;
+      filter: blur(20px);
+    }
   </style>
 
   <!-- Código de seguimiento y carga de formularios de HubSpot -->
@@ -280,94 +386,105 @@
 
   <main class="flex-grow w-full overflow-x-hidden">
     
-    <!-- 2. Hero Section (Exactamente 1 H1 Optimizado para SEO con Palabras Clave Principales) -->
+    <!-- 2. Hero Section (Exactamente 1 H1 Optimizado para SEO con Palabras Clave Principales y Animaciones) -->
     <section class="relative overflow-hidden bg-brand-navy text-white py-16 sm:py-24 lg:py-28">
-      <!-- Subtle geometric background accent -->
-      <div class="absolute inset-0 opacity-10 pointer-events-none">
-        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-red blur-3xl"></div>
-        <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-brand-navy-logo blur-3xl"></div>
+      <!-- Elementos decorativos de fondo con iluminación dinámica -->
+      <div class="absolute inset-0 opacity-20 pointer-events-none overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-red blur-3xl animate-float-slow"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-cyan-500 blur-3xl animate-pulse-slow"></div>
+        <div class="absolute top-1/2 left-1/3 w-80 h-80 rounded-full bg-brand-navy-logo blur-3xl"></div>
       </div>
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           <!-- Content Left -->
-          <div class="lg:col-span-7 space-y-6 sm:space-y-8 text-center lg:text-left">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-brand-red/50 text-xs font-semibold text-white shadow-sm">
-              <span class="w-2 h-2 rounded-full bg-brand-red"></span>
-              Mayorista & Distribuidor en Imbabura y Todo Ecuador
+          <div class="lg:col-span-6 space-y-6 sm:space-y-8 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-brand-red/60 text-xs font-semibold text-white shadow-md hover:border-brand-red transition-all cursor-default animate-pulse-glow">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-red animate-ping"></span>
+              <span>Mayorista & Distribuidor en Imbabura y Todo Ecuador</span>
             </div>
 
-            <!-- H1 Principal Obligatorio SEO -->
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-heading font-extrabold tracking-tight leading-tight sm:leading-none text-white">
-              Seguridad Electrónica, Cámaras CCTV y Tecnología en <span class="text-white underline decoration-brand-red decoration-4 underline-offset-8">Ibarra, Ecuador</span>
+            <!-- H1 Principal Obligatorio SEO con acento dinámico -->
+            <h1 class="text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-heading font-extrabold tracking-tight leading-tight sm:leading-none text-white">
+              Seguridad Electrónica, Cámaras CCTV y Tecnología en <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-200 to-white underline decoration-brand-red decoration-4 underline-offset-8">Ibarra, Ecuador</span>
             </h1>
 
             <p class="text-base sm:text-lg text-brand-gray-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
               Protegemos y modernizamos tu hogar, negocio o empresa con sistemas de videovigilancia Hikvision y EZVIZ de alta gama, equipamiento informático de alto rendimiento y software de facturación electrónica certificado por el SRI con instalación técnica garantizada.
             </p>
 
-            <!-- Buttons: CTA Principal de Alto Contraste y Secundario -->
+            <!-- Buttons: CTA Principal con Shimmer y Secundario con Microinteracción -->
             <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
               <a href="#catalogo" 
-                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-base font-semibold shadow-lg shadow-red-950/40 transition-all transform hover:-translate-y-0.5">
-                <i data-lucide="grid" class="w-5 h-5"></i>
-                Ver Catálogo
+                 class="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-base font-bold shadow-xl shadow-red-950/50 hover:shadow-red-600/40 transition-all transform hover:-translate-y-1 hover:scale-102 active:scale-95 group">
+                <i data-lucide="grid" class="w-5 h-5 transition-transform group-hover:rotate-6"></i>
+                <span>Ver Catálogo</span>
               </a>
               <a href="https://wa.me/593994686658?text=Hola%20PSD%20Importaciones,%20quisiera%20solicitar%20asesor%C3%ADa%20y%20cotizaci%C3%B3n." 
                  target="_blank" 
                  rel="noopener noreferrer"
-                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-base font-semibold backdrop-blur-sm transition-all">
-                <i data-lucide="message-circle" class="w-5 h-5 text-emerald-400"></i>
-                Hablar por WhatsApp
+                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 hover:border-emerald-400 text-base font-semibold backdrop-blur-sm transition-all transform hover:-translate-y-1 hover:scale-102 active:scale-95 group">
+                <i data-lucide="message-circle" class="w-5 h-5 text-emerald-400 transition-transform group-hover:scale-110"></i>
+                <span>Hablar por WhatsApp</span>
               </a>
             </div>
 
-            <!-- Stats / Social Proof -->
+            <!-- Stats / Social Proof interactivo -->
             <div class="pt-6 border-t border-brand-gray-800 grid grid-cols-3 gap-4 text-center lg:text-left">
-              <div>
-                <div class="font-heading font-bold text-2xl text-white">+1,200</div>
+              <div class="group cursor-default">
+                <div class="font-heading font-extrabold text-2xl sm:text-3xl text-white group-hover:text-cyan-400 transition-colors">+1,200</div>
                 <div class="text-xs text-brand-gray-400">Cámaras Instaladas</div>
               </div>
-              <div>
-                <div class="font-heading font-bold text-2xl text-white">100%</div>
+              <div class="group cursor-default">
+                <div class="font-heading font-extrabold text-2xl sm:text-3xl text-white group-hover:text-brand-red transition-colors">100%</div>
                 <div class="text-xs text-brand-gray-400">Garantía Local Ibarra</div>
               </div>
-              <div>
-                <div class="font-heading font-bold text-2xl text-white">SRI 100%</div>
+              <div class="group cursor-default">
+                <div class="font-heading font-extrabold text-2xl sm:text-3xl text-white group-hover:text-emerald-400 transition-colors">SRI 100%</div>
                 <div class="text-xs text-brand-gray-400">Facturación Legal</div>
               </div>
             </div>
           </div>
 
-          <!-- Hero Image / Visual Badge Right -->
-          <div class="lg:col-span-5 relative flex justify-center">
-            <div class="relative w-full max-w-md bg-gradient-to-tr from-brand-gray-800 to-brand-navy p-6 rounded-2xl border border-brand-gray-700 shadow-2xl">
-              <div class="aspect-video w-full rounded-xl overflow-hidden bg-brand-gray-900 relative mb-5">
-                <img src="img/kit-4-camaras-hikvision.jpg" 
-                     alt="Sistemas de Seguridad Hikvision PSD Importaciones en Ibarra" 
-                     class="w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-transparent to-transparent flex items-end p-4">
-                  <div class="text-white">
-                    <p class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Centro de Operaciones</p>
-                    <p class="text-sm font-medium">Monitoreo 24/7 en alta definición</p>
-                  </div>
-                </div>
+          <!-- Hero Image / Portada Oficial Hikvision con Animación Flotante y Resplandor -->
+          <div class="lg:col-span-6 relative flex justify-center">
+            <!-- Halo luminoso de fondo -->
+            <div class="absolute -inset-4 bg-gradient-to-r from-brand-red/30 via-cyan-500/20 to-brand-navy rounded-3xl blur-2xl opacity-75 animate-pulse-cyan pointer-events-none"></div>
+
+            <div class="relative w-full max-w-lg hero-banner-glow rounded-3xl bg-brand-navy/95 p-3.5 sm:p-4 border border-cyan-500/40 shadow-2xl backdrop-blur-md animate-float group transition-all duration-500 hover:shadow-cyan-500/30">
+              
+              <!-- Badge Flotante Superior: Aliado Estratégico Hikvision -->
+              <div class="absolute -top-3 left-6 z-20 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-navy border border-cyan-400 text-[11px] font-bold text-cyan-300 shadow-xl animate-badge-glow">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                <span class="tracking-wider uppercase">Aliado Estratégico Hikvision</span>
               </div>
 
-              <!-- Quick highlight box -->
-              <div class="bg-brand-gray-900/90 rounded-xl p-4 border border-brand-gray-700/80 flex items-center justify-between">
-                <div class="flex items-center space-x-3">
-                  <div class="w-10 h-10 rounded-lg bg-brand-emerald/20 flex items-center justify-center text-emerald-400">
-                    <i data-lucide="check-circle" class="w-6 h-6"></i>
+              <!-- Imagen Oficial de Portada -->
+              <div class="relative rounded-2xl overflow-hidden aspect-[16/9] bg-slate-950 border border-white/10 group">
+                <img src="img/hero-hikvision-psd.jpg" 
+                     alt="PSD Importaciones - Aliado Estratégico Hikvision en Ibarra Ecuador. Tecnología y Seguridad Sin Límites." 
+                     class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/60 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity"></div>
+              </div>
+
+              <!-- Quick highlight box interactivo inferior -->
+              <div class="mt-3.5 bg-brand-gray-900/95 rounded-xl p-3.5 border border-white/10 flex items-center justify-between gap-3 shadow-inner">
+                <div class="flex items-center space-x-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center flex-shrink-0 animate-pulse">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
                   </div>
-                  <div>
-                    <h4 class="text-sm font-bold text-white">Visita Técnica en Ibarra</h4>
-                    <p class="text-xs text-brand-gray-400">Inspección sin costo para empresas</p>
+                  <div class="min-w-0">
+                    <h4 class="text-xs sm:text-sm font-bold text-white truncate">Tecnología y Seguridad Sin Límites</h4>
+                    <p class="text-[11px] text-brand-gray-400 truncate">Videovigilancia inteligente y automatización</p>
                   </div>
                 </div>
-                <a href="#contacto" class="text-xs text-emerald-400 hover:text-emerald-300 font-semibold underline">Agendar</a>
+                <a href="#catalogo" class="text-xs text-cyan-400 hover:text-cyan-300 font-bold whitespace-nowrap flex items-center gap-1 hover:translate-x-1 transition-transform">
+                  <span>Ver más</span>
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                </a>
               </div>
+
             </div>
           </div>
 
@@ -845,8 +962,8 @@
        target="_blank" 
        rel="noopener noreferrer"
        aria-label="Contactar por WhatsApp con PSD Importaciones"
-       class="bg-emerald-600 hover:bg-emerald-500 text-white p-3.5 sm:p-4 rounded-full shadow-xl hover:shadow-2xl transition-all transform hover:scale-110 flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-emerald-400/30">
-      <i data-lucide="message-circle" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+       class="bg-emerald-600 hover:bg-emerald-500 text-white p-3.5 sm:p-4 rounded-full shadow-2xl hover:shadow-emerald-500/50 transition-all transform hover:scale-110 active:scale-95 flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-emerald-400/30">
+      <i data-lucide="message-circle" class="w-6 h-6 sm:w-7 sm:h-7 animate-pulse"></i>
     </a>
   </aside>
 
@@ -1085,7 +1202,7 @@
 
       filtered.forEach(product => {
         const card = document.createElement('article');
-        card.className = "bg-white rounded-2xl border border-brand-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 flex flex-col group";
+        card.className = "bg-white rounded-2xl border border-brand-gray-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col group";
         
         const stockQty = typeof product.stock === 'number' ? product.stock : 0;
         
@@ -1104,7 +1221,7 @@
           `;
           buttonActionHtml = `
             <button onclick="addToCart(${product.id})" 
-                    class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-red text-white text-xs font-semibold shadow-sm transition-all active:scale-95 focus:outline-none focus:ring-2 focus:ring-brand-red/30"
+                    class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-red text-white text-xs font-semibold shadow-sm hover:shadow-md transition-all active:scale-95 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-brand-red/30"
                     aria-label="Agregar ${product.name} al carrito">
               <i data-lucide="shopping-cart" class="w-4 h-4"></i>
               <span>Agregar</span>
@@ -1119,7 +1236,7 @@
           `;
           buttonActionHtml = `
             <button onclick="addToCart(${product.id})" 
-                    class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-red text-white text-xs font-semibold shadow-sm transition-all active:scale-95 focus:outline-none focus:ring-2 focus:ring-brand-red/30"
+                    class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-red text-white text-xs font-semibold shadow-sm hover:shadow-md transition-all active:scale-95 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-brand-red/30"
                     aria-label="Agregar ${product.name} al carrito">
               <i data-lucide="shopping-cart" class="w-4 h-4"></i>
               <span>Agregar</span>
@@ -1150,7 +1267,7 @@
                  onerror="this.onerror=null; this.src=(PRODUCT_IMAGES && PRODUCT_IMAGES[${product.id}]) ? PRODUCT_IMAGES[${product.id}] : 'img/kit-hikvision.jpg';"
                  alt="${product.alt || product.name}" 
                  loading="lazy"
-                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ${stockQty === 0 ? 'grayscale' : ''}">
+                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out ${stockQty === 0 ? 'grayscale' : ''}">
             <span class="absolute top-3 left-3 bg-brand-navy/90 backdrop-blur-sm text-white text-[11px] font-semibold uppercase px-2.5 py-1 rounded-md tracking-wider">
               ${product.category}
             </span>
