@@ -891,6 +891,363 @@
     </div>
   </div>
 
+  <!-- Modal de Checkout Simulado Paso a Paso (Pago, Comprobante, Envío, Manuales PDF y WhatsApp) -->
+  <div id="checkoutModalBackdrop"
+       class="fixed inset-0 bg-brand-navy/85 backdrop-blur-md z-[110] opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-2.5 sm:p-6"
+       onclick="if (event.target === this) closeCheckoutModal()"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Proceso de Pago y Envío PSD Importaciones">
+    <div id="checkoutModalContent"
+         class="relative w-full max-w-2xl bg-white text-brand-navy rounded-3xl border border-brand-gray-200 shadow-2xl overflow-hidden flex flex-col max-h-[94vh] transform scale-95 opacity-0 transition-all duration-300"
+         onclick="event.stopPropagation()">
+
+      <!-- Header del Checkout -->
+      <div class="bg-brand-navy text-white px-5 py-4 border-b border-white/10">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-brand-red/90 text-white flex items-center justify-center flex-shrink-0 shadow-md">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-heading font-bold text-sm sm:text-base text-white truncate">Confirmación de Compra • PSD Importaciones</h3>
+              <p class="text-[11px] text-brand-gray-300 truncate" id="checkoutHeaderSummary">Resumen: 0 productos • $0.00 USD</p>
+            </div>
+          </div>
+          <button onclick="closeCheckoutModal()"
+                  class="p-2 rounded-xl text-brand-gray-300 hover:text-white hover:bg-white/10 transition-colors flex-shrink-0"
+                  aria-label="Cerrar checkout">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Indicador de Pasos -->
+        <div class="grid grid-cols-3 gap-2 mt-4">
+          <div id="stepPill1" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/15 border border-white/25 text-white text-[11px] font-semibold">
+            <span class="w-4 h-4 rounded-full bg-brand-emerald text-white text-[10px] flex items-center justify-center font-bold flex-shrink-0">1</span>
+            <span class="truncate">Pago y Comprobante</span>
+          </div>
+          <div id="stepPill2" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-brand-gray-400 text-[11px] font-medium">
+            <span class="w-4 h-4 rounded-full bg-white/15 text-brand-gray-300 text-[10px] flex items-center justify-center font-bold flex-shrink-0">2</span>
+            <span class="truncate">Datos de Envío</span>
+          </div>
+          <div id="stepPill3" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-brand-gray-400 text-[11px] font-medium">
+            <span class="w-4 h-4 rounded-full bg-white/15 text-brand-gray-300 text-[10px] flex items-center justify-center font-bold flex-shrink-0">3</span>
+            <span class="truncate">Manuales y WhatsApp</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuerpo Scrolleable del Modal -->
+      <div class="overflow-y-auto p-4 sm:p-6 flex-grow space-y-5 bg-brand-surface">
+
+        <!-- PASO 1 Y 2: MÉTODO DE PAGO SIMULADO + ADJUNTAR COMPROBANTE -->
+        <div id="checkoutStepPayment" class="space-y-5">
+          <div>
+            <h4 class="font-heading font-bold text-sm sm:text-base text-brand-navy">1. Selecciona tu método de pago</h4>
+            <p class="text-xs text-brand-gray-500 mt-0.5">Elige una opción para simular el pago y validar tu pedido.</p>
+
+            <!-- Opciones de Método de Pago -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3">
+              <button type="button" onclick="selectCheckoutPaymentMethod('Tarjeta de crédito')" data-pay-method="Tarjeta de crédito"
+                      class="pay-method-card p-3 rounded-2xl border-2 border-brand-navy bg-blue-50/60 text-left transition-all flex flex-col gap-1.5 hover:shadow-sm">
+                <div class="w-8 h-8 rounded-lg bg-brand-navy text-white flex items-center justify-center">
+                  <i data-lucide="credit-card" class="w-4 h-4"></i>
+                </div>
+                <span class="text-xs font-bold text-brand-navy leading-tight">Tarjeta de crédito</span>
+              </button>
+
+              <button type="button" onclick="selectCheckoutPaymentMethod('Tarjeta de débito')" data-pay-method="Tarjeta de débito"
+                      class="pay-method-card p-3 rounded-2xl border border-brand-gray-200 bg-white text-left transition-all flex flex-col gap-1.5 hover:border-brand-navy/40 hover:shadow-sm">
+                <div class="w-8 h-8 rounded-lg bg-brand-gray-100 text-brand-navy flex items-center justify-center">
+                  <i data-lucide="landmark" class="w-4 h-4"></i>
+                </div>
+                <span class="text-xs font-bold text-brand-navy leading-tight">Tarjeta de débito</span>
+              </button>
+
+              <button type="button" onclick="selectCheckoutPaymentMethod('PayPal')" data-pay-method="PayPal"
+                      class="pay-method-card p-3 rounded-2xl border border-brand-gray-200 bg-white text-left transition-all flex flex-col gap-1.5 hover:border-brand-navy/40 hover:shadow-sm">
+                <div class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center">
+                  <i data-lucide="wallet" class="w-4 h-4"></i>
+                </div>
+                <span class="text-xs font-bold text-brand-navy leading-tight">PayPal</span>
+              </button>
+
+              <button type="button" onclick="selectCheckoutPaymentMethod('Código QR')" data-pay-method="Código QR"
+                      class="pay-method-card p-3 rounded-2xl border border-brand-gray-200 bg-white text-left transition-all flex flex-col gap-1.5 hover:border-brand-navy/40 hover:shadow-sm">
+                <div class="w-8 h-8 rounded-lg bg-emerald-100 text-brand-emerald flex items-center justify-center">
+                  <i data-lucide="qr-code" class="w-4 h-4"></i>
+                </div>
+                <span class="text-xs font-bold text-brand-navy leading-tight">Código QR</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Formulario Simulado: Tarjeta Crédito / Débito -->
+          <div id="checkoutCardFormPanel" class="bg-white p-4 sm:p-5 rounded-2xl border border-brand-gray-200 shadow-sm space-y-3.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-brand-navy uppercase tracking-wide" id="cardPanelHeading">Pago con Tarjeta de crédito</span>
+              <span class="text-[11px] font-medium text-brand-gray-400">Simulación segura SSL</span>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-brand-gray-700 mb-1" for="cardHolderInput">Nombre del titular *</label>
+                <input id="cardHolderInput" type="text" placeholder="Ej: Carlos Mendoza"
+                       class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-brand-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-brand-gray-700 mb-1" for="cardNumberInput">Número de tarjeta *</label>
+                <input id="cardNumberInput" type="text" inputmode="numeric" maxlength="19" placeholder="4532 8910 2345 6789"
+                       class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-brand-gray-300 font-mono focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy">
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-brand-gray-700 mb-1" for="cardExpiryInput">Vencimiento (MM/AA) *</label>
+                  <input id="cardExpiryInput" type="text" inputmode="numeric" maxlength="5" placeholder="08/29"
+                         class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-brand-gray-300 font-mono focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-brand-gray-700 mb-1" for="cardCvvInput">CVV *</label>
+                  <input id="cardCvvInput" type="password" inputmode="numeric" maxlength="4" placeholder="123"
+                         class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-brand-gray-300 font-mono focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy">
+                </div>
+              </div>
+            </div>
+
+            <p id="cardPaymentError" class="hidden text-xs text-brand-red font-medium bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+            <button type="button" id="processCardPaymentBtn" onclick="processSimulatedCardPayment()"
+                    class="w-full py-3 px-4 rounded-xl bg-brand-navy hover:bg-brand-navy-light text-white text-sm font-bold shadow-md transition-all flex items-center justify-center gap-2 active:scale-[0.99]">
+              <i data-lucide="lock" class="w-4 h-4"></i>
+              <span>Procesar pago</span>
+            </button>
+          </div>
+
+          <!-- Tarjeta Simulada: PayPal o Código QR -->
+          <div id="checkoutAltPayPanel" class="hidden bg-white p-4 sm:p-5 rounded-2xl border border-brand-gray-200 shadow-sm space-y-4">
+            <!-- PayPal Preview -->
+            <div id="altPayPalCard" class="hidden text-center space-y-3 py-2">
+              <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#003087] text-white font-heading font-extrabold text-base tracking-tight shadow-sm">
+                <span>Pay</span><span class="text-[#009cde]">Pal</span>
+              </div>
+              <p class="text-xs text-brand-gray-600 max-w-sm mx-auto">
+                Simulación de pago instantáneo mediante cuenta PayPal verificada a favor de <strong>PSD Importaciones</strong>.
+              </p>
+              <div class="inline-block px-4 py-2 rounded-xl bg-sky-50 border border-sky-200 text-brand-navy font-bold text-sm" id="altPayPalAmount">
+                Total a confirmar: $0.00 USD
+              </div>
+            </div>
+
+            <!-- QR Preview -->
+            <div id="altQrCard" class="hidden text-center space-y-3 py-1">
+              <p class="text-xs font-bold text-brand-navy uppercase tracking-wider">Escanea el Código QR para pagar</p>
+              <div class="inline-flex flex-col items-center p-4 bg-white border-2 border-brand-navy/20 rounded-2xl shadow-sm">
+                <!-- Código QR Visual SVG -->
+                <svg viewBox="0 0 120 120" class="w-36 h-36 text-brand-navy" fill="currentColor" aria-label="Código QR de pago simulado">
+                  <rect x="6" y="6" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                  <rect x="15" y="15" width="14" height="14" rx="2"/>
+                  <rect x="82" y="6" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                  <rect x="91" y="15" width="14" height="14" rx="2"/>
+                  <rect x="6" y="82" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                  <rect x="15" y="91" width="14" height="14" rx="2"/>
+                  <rect x="46" y="8" width="8" height="8"/><rect x="60" y="8" width="12" height="8"/>
+                  <rect x="46" y="22" width="14" height="8"/><rect x="66" y="24" width="8" height="14"/>
+                  <rect x="8" y="46" width="14" height="8"/><rect x="28" y="46" width="10" height="12"/>
+                  <rect x="46" y="46" width="16" height="16" rx="2"/><rect x="68" y="46" width="10" height="8"/>
+                  <rect x="84" y="46" width="12" height="14"/><rect x="102" y="46" width="12" height="8"/>
+                  <rect x="12" y="62" width="10" height="12"/><rect x="30" y="66" width="12" height="8"/>
+                  <rect x="48" y="68" width="8" height="12"/><rect x="62" y="62" width="16" height="10"/>
+                  <rect x="84" y="66" width="8" height="8"/><rect x="98" y="62" width="16" height="12"/>
+                  <rect x="46" y="84" width="12" height="10"/><rect x="64" y="84" width="14" height="8"/>
+                  <rect x="84" y="84" width="14" height="14"/><rect x="104" y="84" width="10" height="10"/>
+                  <rect x="46" y="100" width="8" height="14"/><rect x="60" y="102" width="18" height="12"/>
+                  <rect x="84" y="104" width="12" height="10"/><rect x="102" y="100" width="12" height="14"/>
+                </svg>
+                <span class="mt-2 text-xs font-extrabold text-brand-emerald" id="altQrAmount">Monto: $0.00 USD</span>
+                <span class="text-[10px] text-brand-gray-400">Deuna! • Banco Pichincha • Produbanco</span>
+              </div>
+            </div>
+
+            <button type="button" id="confirmAltPaymentBtn" onclick="confirmSimulatedAltPayment()"
+                    class="w-full py-3 px-4 rounded-xl bg-brand-navy hover:bg-brand-navy-light text-white text-sm font-bold shadow-md transition-all flex items-center justify-center gap-2 active:scale-[0.99]">
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+              <span>Confirmar pago simulado</span>
+            </button>
+          </div>
+
+          <!-- Estado: Pago Aprobado + Paso 2: Adjuntar Comprobante -->
+          <div id="paymentApprovedSection" class="hidden space-y-4">
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-emerald text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-extrabold text-emerald-900">Pago aprobado (simulado)</p>
+                  <p class="text-xs text-emerald-700" id="approvedMethodLabel">Método: Tarjeta de crédito</p>
+                </div>
+              </div>
+              <button type="button" onclick="resetPaymentSimulation()" class="text-xs font-semibold text-emerald-800 underline hover:text-emerald-950 flex-shrink-0">
+                Cambiar método
+              </button>
+            </div>
+
+            <!-- Paso 2: Adjuntar Comprobante de Pago -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-brand-gray-200 shadow-sm space-y-3">
+              <div>
+                <h4 class="font-heading font-bold text-sm text-brand-navy flex items-center gap-2">
+                  <i data-lucide="upload-cloud" class="w-4 h-4 text-brand-red"></i>
+                  <span>2. Adjuntar comprobante de pago</span>
+                </h4>
+                <p class="text-xs text-brand-gray-500 mt-0.5">Sube una imagen o PDF de tu comprobante para adjuntarlo al pedido.</p>
+              </div>
+
+              <label for="checkoutReceiptInput"
+                     class="block cursor-pointer rounded-2xl border-2 border-dashed border-brand-gray-300 hover:border-brand-navy/60 bg-brand-surface p-4 text-center transition-colors">
+                <input id="checkoutReceiptInput" type="file" accept="image/*,application/pdf" class="sr-only" onchange="handleCheckoutReceiptChange(event)">
+                <div class="flex flex-col items-center gap-1.5">
+                  <i data-lucide="file-up" class="w-7 h-7 text-brand-navy/70"></i>
+                  <span class="text-xs font-bold text-brand-navy">Haz clic aquí para seleccionar imagen o PDF</span>
+                  <span class="text-[11px] text-brand-gray-400">Formatos aceptados: JPG, PNG, WEBP, PDF</span>
+                </div>
+              </label>
+
+              <!-- Previsualización / Nombre del Comprobante -->
+              <div id="receiptPreviewBox" class="hidden p-3 rounded-xl bg-blue-50/70 border border-blue-200 flex items-center gap-3">
+                <img id="receiptImagePreview" src="" alt="Vista previa comprobante" class="hidden w-14 h-14 object-cover rounded-lg border border-brand-gray-200 bg-white flex-shrink-0">
+                <div id="receiptPdfIcon" class="hidden w-12 h-12 rounded-lg bg-red-100 text-brand-red flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="file-text" class="w-6 h-6"></i>
+                </div>
+                <div class="min-w-0 flex-grow">
+                  <p class="text-xs font-bold text-brand-navy truncate" id="receiptFileName">comprobante.jpg</p>
+                  <p class="text-[11px] text-emerald-700 font-medium">Comprobante listo para enviar</p>
+                </div>
+              </div>
+
+              <p id="receiptUploadError" class="hidden text-xs text-brand-red font-medium bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+              <button type="button" onclick="proceedToShippingStep()"
+                      class="w-full py-3 px-4 rounded-xl bg-brand-emerald hover:bg-brand-emerald-hover text-white text-sm font-bold shadow-md transition-all flex items-center justify-center gap-2 active:scale-[0.99]">
+                <span>Continuar a Datos de Envío</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASO 3: FORMULARIO DE DATOS DE ENVÍO -->
+        <form id="checkoutStepShipping" class="hidden space-y-4" onsubmit="submitCheckoutShippingForm(event)" novalidate>
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h4 class="font-heading font-bold text-sm sm:text-base text-brand-navy">3. Datos de envío y facturación</h4>
+              <p class="text-xs text-brand-gray-500">Completa tus datos para despacho local en Ibarra o envío nacional.</p>
+            </div>
+            <button type="button" onclick="backToPaymentStep()" class="text-xs font-semibold text-brand-navy hover:text-brand-red underline flex-shrink-0">
+              ← Volver
+            </button>
+          </div>
+
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-brand-gray-200 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-brand-gray-700 mb-1" for="shipFullName">Nombre y apellido *</label>
+              <input id="shipFullName" type="text" required placeholder="Ej: María Fernanda López"
+                     class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-brand-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-brand-gray-700 mb-1" for="shipIdNumber">Cédula o RUC *</label>
+              <input id="shipIdNumber" type="text" required placeholder="Ej: 1003456789001"
+                     class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-brand-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-brand-gray-700 mb-1" for="shipPhone">Teléfono / WhatsApp *</label>
+              <input id="shipPhone" type="tel" required placeholder="Ej: 0994686658"
+                     class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-brand-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy">
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-brand-gray-700 mb-1" for="shipCityProvince">Ciudad y Provincia *</label>
+              <input id="shipCityProvince" type="text" required placeholder="Ej: Ibarra, Imbabura"
+                     class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-brand-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy">
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-brand-gray-700 mb-1" for="shipAddress">Dirección exacta *</label>
+              <input id="shipAddress" type="text" required placeholder="Av. Mariano Acosta y Teodoro Gómez"
+                     class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-brand-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy">
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-brand-gray-700 mb-1" for="shipReference">Referencia *</label>
+              <input id="shipReference" type="text" required placeholder="Frente al parque / edificio esquinero azul"
+                     class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-brand-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy">
+            </div>
+          </div>
+
+          <p id="shippingFormError" class="hidden text-xs text-brand-red font-medium bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+          <button type="submit"
+                  class="w-full py-3.5 px-4 rounded-xl bg-brand-navy hover:bg-brand-navy-light text-white text-sm font-bold shadow-md transition-all flex items-center justify-center gap-2 active:scale-[0.99]">
+            <span>Confirmar datos y ver Manuales PDF</span>
+            <i data-lucide="file-check" class="w-4 h-4"></i>
+          </button>
+        </form>
+
+        <!-- PASO 4: NÚMERO DE PEDIDO, MANUALES PDF Y ENVÍO A WHATSAPP -->
+        <div id="checkoutStepManualsWhatsApp" class="hidden space-y-4">
+          <!-- Cabecera de Orden Generada -->
+          <div class="p-4 rounded-2xl bg-brand-navy text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Pedido Registrado (Simulación Completa)
+              </span>
+              <h4 class="font-heading font-extrabold text-lg sm:text-xl text-white mt-0.5" id="generatedOrderNumber">Pedido #PSD-000000</h4>
+            </div>
+            <div class="text-left sm:text-right">
+              <span class="text-[11px] text-brand-gray-300 block">Total Confirmado</span>
+              <span class="font-heading font-extrabold text-lg text-emerald-400" id="confirmationTotalUsd">$0.00 USD</span>
+            </div>
+          </div>
+
+          <!-- Resumen rápido -->
+          <div class="bg-white p-4 rounded-2xl border border-brand-gray-200 text-xs space-y-1.5 text-brand-gray-600" id="confirmationOrderSummary">
+          </div>
+
+          <!-- Sección de Descarga / Visualización de Manuales PDF -->
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-brand-gray-200 shadow-sm space-y-3">
+            <div>
+              <h4 class="font-heading font-bold text-sm text-brand-navy flex items-center gap-2">
+                <i data-lucide="book-open" class="w-4 h-4 text-brand-red"></i>
+                <span>Manuales de Instalación y Uso (PDF)</span>
+              </h4>
+              <p class="text-xs text-brand-gray-500 mt-0.5">Descarga o visualiza los manuales oficiales de los productos incluidos en tu compra:</p>
+            </div>
+
+            <div id="orderManualsContainer" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Botón Principal: Finalizar y enviar a WhatsApp -->
+          <div class="space-y-2 pt-1">
+            <button type="button" id="finalSendWhatsAppBtn" onclick="finalizeCheckoutAndSendWhatsApp()"
+                    class="w-full py-3.5 px-4 rounded-xl bg-brand-emerald hover:bg-brand-emerald-hover text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Finalizar y enviar a WhatsApp</span>
+            </button>
+            <p class="text-center text-[11px] text-brand-gray-400">
+              Se descontará el stock en tiempo real, se vaciará el carrito y se abrirá WhatsApp con tu orden y enlaces PDF.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
   <!-- 8. Footer Corporativo (Colores Institucionales: Azul Marino, Blanco y Rojo) -->
   <footer class="bg-brand-navy text-white border-t-4 border-brand-red pt-16 pb-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1074,6 +1431,32 @@
       6: "img/fichas/ficha-6-soporte.jpg"
     };
 
+    // Mapa de Manuales PDF Oficiales por ID de Producto
+    const PRODUCT_MANUALS = {
+      1: "/manuales/manual_kit_cctv_hikvision.pdf",
+      2: "/manuales/manual_camara_wifi_ezviz.pdf",
+      3: "/manuales/manual_biometrico_hikvision.pdf",
+      4: "/manuales/manual_pc_core_i5_ssd.pdf",
+      5: "/manuales/manual_sistema_luna_pos.pdf",
+      6: "/manuales/guia_mantenimiento_soporte_empresarial.pdf"
+    };
+
+    // Helper para asociar el manual PDF correspondiente a cada producto
+    function resolveProductManual(product) {
+      if (!product) return "/manuales/manual_kit_cctv_hikvision.pdf";
+      if (product.manualUrl) return product.manualUrl;
+
+      const name = (product.name || product.nombre || '').toLowerCase();
+      if (name.includes('ezviz') || name.includes('360')) return "/manuales/manual_camara_wifi_ezviz.pdf";
+      if (name.includes('biom') || name.includes('asistencia') || name.includes('acceso')) return "/manuales/manual_biometrico_hikvision.pdf";
+      if (name.includes('luna') || name.includes('facturaci') || name.includes('pos')) return "/manuales/manual_sistema_luna_pos.pdf";
+      if (name.includes('core i5') || name.includes('computadora') || name.includes('ssd')) return "/manuales/manual_pc_core_i5_ssd.pdf";
+      if (name.includes('mantenimiento') || name.includes('soporte')) return "/manuales/guia_mantenimiento_soporte_empresarial.pdf";
+      if (name.includes('kit') || name.includes('cctv')) return "/manuales/manual_kit_cctv_hikvision.pdf";
+
+      return PRODUCT_MANUALS[product.id] || "/manuales/manual_kit_cctv_hikvision.pdf";
+    }
+
     // 1. Catálogo de Productos con Atributos de Stock y Fallback Resiliente
     let PRODUCTS = [
       {
@@ -1083,6 +1466,7 @@
         price: 299.00,
         stock: 8, // En stock (>3)
         image: "img/kit-hikvision.jpg",
+        manualUrl: "/manuales/manual_kit_cctv_hikvision.pdf",
         alt: "Kit de 4 cámaras de seguridad Hikvision Full HD 1080p con grabador DVR e instalación técnica en Ibarra Ecuador",
         description: "Incluye 4 cámaras tipo bala/domo 1080p visión nocturna, grabador DVR 4 canales, disco duro, cableado e instalación técnica profesional.",
         inStock: true
@@ -1094,6 +1478,7 @@
         price: 55.00,
         stock: 2, // Últimas unidades (1-3)
         image: "img/camara-ezviz.jpg",
+        manualUrl: "/manuales/manual_camara_wifi_ezviz.pdf",
         alt: "Cámara de seguridad inteligente Wi-Fi EZVIZ 360 grados para interior y exterior con visión nocturna a color",
         description: "Monitoreo inteligente con rotación motorizada de 360°, audio bidireccional, detección de movimiento y visión nocturna a color.",
         inStock: true
@@ -1105,6 +1490,7 @@
         price: 145.00,
         stock: 5, // En stock (>3)
         image: "img/biometrico.jpg",
+        manualUrl: "/manuales/manual_biometrico_hikvision.pdf",
         alt: "Reloj biométrico Hikvision para control de asistencia laboral con huella dactilar y tarjeta RFID",
         description: "Lector de huella dactilar y tarjeta RFID con pantalla a color. Exporta reportes a Excel para nómina y control laboral en empresas.",
         inStock: true
@@ -1116,6 +1502,7 @@
         price: 480.00,
         stock: 1, // Últimas unidades (1-3)
         image: "img/pc-core-i5.jpg",
+        manualUrl: "/manuales/manual_pc_core_i5_ssd.pdf",
         alt: "Computadora de escritorio empresarial Core i5 con 16GB RAM y disco sólido SSD 512GB para oficina",
         description: "Ideal para oficina y punto de venta. Procesador Intel Core i5, 16GB RAM DDR4, disco sólido de 512GB ultra rápido y Windows 11.",
         inStock: true
@@ -1127,6 +1514,7 @@
         price: 120.00,
         stock: 15, // En stock (>3)
         image: "img/software-psd.jpg",
+        manualUrl: "/manuales/manual_sistema_luna_pos.pdf",
         alt: "Sistema de facturación electrónica e inventarios PSD autorizado por el SRI Ecuador para empresas",
         description: "Licencia de software lista para emitir comprobantes autorizados por el SRI. Módulos de ventas, compras, kardex y reportes contables.",
         inStock: true
@@ -1138,6 +1526,7 @@
         price: 45.00,
         stock: 0, // Agotado (=== 0)
         image: "img/soporte.jpg",
+        manualUrl: "/manuales/guia_mantenimiento_soporte_empresarial.pdf",
         alt: "Servicio de mantenimiento preventivo y soporte técnico informático para computadoras y servidores en Ibarra",
         description: "Limpieza física de componentes, cambio de pasta térmica, optimización de sistema operativo, eliminación de virus y auditoría de red.",
         inStock: false
@@ -1209,7 +1598,7 @@
               const rawImg = item.imagen || item.image || '';
               const fallbackImg = PRODUCT_IMAGES[item.id] || 'img/kit-hikvision.jpg';
               const cleanImg = (rawImg && !rawImg.includes('unsplash.com')) ? rawImg : fallbackImg;
-              return {
+              const mappedItem = {
                 id: item.id,
                 name: item.nombre || item.name || 'Producto sin nombre',
                 category: item.categoria || item.category || 'General',
@@ -1220,6 +1609,8 @@
                 description: item.descripcion || item.description || '',
                 inStock: (item.stock !== undefined && item.stock !== null) ? parseInt(item.stock) > 0 : true
               };
+              mappedItem.manualUrl = item.manual_url || item.manualUrl || resolveProductManual(mappedItem);
+              return mappedItem;
             });
             console.log('✅ Inventario sincronizado desde Supabase:', PRODUCTS.length, 'productos cargados.');
           }
@@ -1758,19 +2149,595 @@
       }
     }
 
+    // 5.1 Flujo de Checkout Simulado Paso a Paso (Pago -> Comprobante -> Envío -> Manuales PDF -> WhatsApp)
+    const checkoutState = {
+      items: [],
+      subtotal: 0,
+      paymentMethod: 'Tarjeta de crédito',
+      paymentApproved: false,
+      receiptFileName: '',
+      receiptDataUrl: '',
+      receiptIsImage: false,
+      shipping: {
+        fullName: '',
+        idNumber: '',
+        phone: '',
+        cityProvince: '',
+        address: '',
+        reference: ''
+      },
+      orderNumber: ''
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function updateCheckoutStepPills(activeStep) {
+      const pills = [
+        { el: document.getElementById('stepPill1'), num: 1 },
+        { el: document.getElementById('stepPill2'), num: 2 },
+        { el: document.getElementById('stepPill3'), num: 3 }
+      ];
+      pills.forEach(({ el, num }) => {
+        if (!el) return;
+        const badge = el.querySelector('span:first-child');
+        if (num < activeStep) {
+          el.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[11px] font-semibold';
+          if (badge) badge.className = 'w-4 h-4 rounded-full bg-brand-emerald text-white text-[10px] flex items-center justify-center font-bold flex-shrink-0';
+        } else if (num === activeStep) {
+          el.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/15 border border-white/25 text-white text-[11px] font-semibold';
+          if (badge) badge.className = 'w-4 h-4 rounded-full bg-brand-red text-white text-[10px] flex items-center justify-center font-bold flex-shrink-0';
+        } else {
+          el.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-brand-gray-400 text-[11px] font-medium';
+          if (badge) badge.className = 'w-4 h-4 rounded-full bg-white/15 text-brand-gray-300 text-[10px] flex items-center justify-center font-bold flex-shrink-0';
+        }
+      });
+    }
+
+    function openCheckoutModal() {
+      if (!cart || cart.length === 0) return;
+
+      // Validar stock actual antes de iniciar el checkout
+      for (const item of cart) {
+        const productInCatalog = PRODUCTS.find(p => p.id === item.id);
+        const maxStock = productInCatalog && typeof productInCatalog.stock === 'number' ? productInCatalog.stock : (item.stock || 0);
+        const qty = parseInt(item.cantidad || item.quantity || 1);
+        if (qty > maxStock) {
+          alert(`El stock de "${item.name}" es de ${maxStock} unidad(es). Ajusta la cantidad en tu carrito antes de continuar.`);
+          return;
+        }
+      }
+
+      // Clonar ítems del carrito y asegurar que cada uno incluya su manualUrl
+      checkoutState.items = cart.map(item => ({
+        ...item,
+        quantity: parseInt(item.cantidad || item.quantity || 1),
+        cantidad: parseInt(item.cantidad || item.quantity || 1),
+        manualUrl: item.manualUrl || resolveProductManual(item)
+      }));
+      checkoutState.subtotal = checkoutState.items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+      const totalCount = checkoutState.items.reduce((sum, item) => sum + item.quantity, 0);
+      const headerSummary = document.getElementById('checkoutHeaderSummary');
+      if (headerSummary) {
+        headerSummary.textContent = `Resumen: ${totalCount} producto(s) • $${checkoutState.subtotal.toFixed(2)} USD`;
+      }
+
+      const altPayPalAmount = document.getElementById('altPayPalAmount');
+      const altQrAmount = document.getElementById('altQrAmount');
+      if (altPayPalAmount) altPayPalAmount.textContent = `Total a confirmar: $${checkoutState.subtotal.toFixed(2)} USD`;
+      if (altQrAmount) altQrAmount.textContent = `Monto: $${checkoutState.subtotal.toFixed(2)} USD`;
+
+      // Reiniciar vista al Paso 1 manteniendo método seleccionado por defecto
+      resetPaymentSimulation(false);
+      showCheckoutSection('payment');
+
+      closeCart();
+
+      const backdrop = document.getElementById('checkoutModalBackdrop');
+      const content = document.getElementById('checkoutModalContent');
+      if (backdrop && content) {
+        backdrop.classList.remove('opacity-0', 'pointer-events-none');
+        content.classList.remove('scale-95', 'opacity-0');
+        content.classList.add('scale-100', 'opacity-100');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function closeCheckoutModal() {
+      const backdrop = document.getElementById('checkoutModalBackdrop');
+      const content = document.getElementById('checkoutModalContent');
+      if (!backdrop || !content) return;
+
+      content.classList.remove('scale-100', 'opacity-100');
+      content.classList.add('scale-95', 'opacity-0');
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function showCheckoutSection(section) {
+      const stepPayment = document.getElementById('checkoutStepPayment');
+      const stepShipping = document.getElementById('checkoutStepShipping');
+      const stepManuals = document.getElementById('checkoutStepManualsWhatsApp');
+
+      if (stepPayment) stepPayment.classList.add('hidden');
+      if (stepShipping) stepShipping.classList.add('hidden');
+      if (stepManuals) stepManuals.classList.add('hidden');
+
+      if (section === 'payment') {
+        if (stepPayment) stepPayment.classList.remove('hidden');
+        updateCheckoutStepPills(1);
+      } else if (section === 'shipping') {
+        if (stepShipping) stepShipping.classList.remove('hidden');
+        updateCheckoutStepPills(2);
+      } else if (section === 'confirmation') {
+        if (stepManuals) stepManuals.classList.remove('hidden');
+        updateCheckoutStepPills(3);
+      }
+    }
+
+    function selectCheckoutPaymentMethod(method) {
+      checkoutState.paymentMethod = method;
+
+      // Actualizar estilo visual de tarjetas
+      document.querySelectorAll('.pay-method-card').forEach(btn => {
+        const isActive = btn.getAttribute('data-pay-method') === method;
+        if (isActive) {
+          btn.className = 'pay-method-card p-3 rounded-2xl border-2 border-brand-navy bg-blue-50/60 text-left transition-all flex flex-col gap-1.5 hover:shadow-sm';
+        } else {
+          btn.className = 'pay-method-card p-3 rounded-2xl border border-brand-gray-200 bg-white text-left transition-all flex flex-col gap-1.5 hover:border-brand-navy/40 hover:shadow-sm';
+        }
+      });
+
+      const cardPanel = document.getElementById('checkoutCardFormPanel');
+      const altPanel = document.getElementById('checkoutAltPayPanel');
+      const paypalCard = document.getElementById('altPayPalCard');
+      const qrCard = document.getElementById('altQrCard');
+      const cardHeading = document.getElementById('cardPanelHeading');
+      const approvedSection = document.getElementById('paymentApprovedSection');
+      const cardError = document.getElementById('cardPaymentError');
+
+      if (cardError) cardError.classList.add('hidden');
+
+      // Si ya estaba aprobado pero el usuario cambia de método, reiniciar aprobación para simular el nuevo método
+      checkoutState.paymentApproved = false;
+      if (approvedSection) approvedSection.classList.add('hidden');
+
+      if (method === 'Tarjeta de crédito' || method === 'Tarjeta de débito') {
+        if (cardPanel) cardPanel.classList.remove('hidden');
+        if (altPanel) altPanel.classList.add('hidden');
+        if (cardHeading) cardHeading.textContent = `Pago con ${method}`;
+      } else {
+        if (cardPanel) cardPanel.classList.add('hidden');
+        if (altPanel) altPanel.classList.remove('hidden');
+        if (paypalCard) paypalCard.classList.toggle('hidden', method !== 'PayPal');
+        if (qrCard) qrCard.classList.toggle('hidden', method !== 'Código QR');
+      }
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function resetPaymentSimulation(keepReceipt = false) {
+      checkoutState.paymentApproved = false;
+      if (!keepReceipt) {
+        checkoutState.receiptFileName = '';
+        checkoutState.receiptDataUrl = '';
+        checkoutState.receiptIsImage = false;
+        const receiptInput = document.getElementById('checkoutReceiptInput');
+        const previewBox = document.getElementById('receiptPreviewBox');
+        const receiptErr = document.getElementById('receiptUploadError');
+        if (receiptInput) receiptInput.value = '';
+        if (previewBox) previewBox.classList.add('hidden');
+        if (receiptErr) receiptErr.classList.add('hidden');
+      }
+      selectCheckoutPaymentMethod(checkoutState.paymentMethod || 'Tarjeta de crédito');
+    }
+
+    function markSimulatedPaymentApproved() {
+      checkoutState.paymentApproved = true;
+
+      const cardPanel = document.getElementById('checkoutCardFormPanel');
+      const altPanel = document.getElementById('checkoutAltPayPanel');
+      const approvedSection = document.getElementById('paymentApprovedSection');
+      const approvedLabel = document.getElementById('approvedMethodLabel');
+
+      if (cardPanel) cardPanel.classList.add('hidden');
+      if (altPanel) altPanel.classList.add('hidden');
+      if (approvedLabel) approvedLabel.textContent = `Método: ${checkoutState.paymentMethod}`;
+      if (approvedSection) approvedSection.classList.remove('hidden');
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function processSimulatedCardPayment() {
+      const holderEl = document.getElementById('cardHolderInput');
+      const numEl = document.getElementById('cardNumberInput');
+      const expEl = document.getElementById('cardExpiryInput');
+      const cvvEl = document.getElementById('cardCvvInput');
+      const errorEl = document.getElementById('cardPaymentError');
+      const btnEl = document.getElementById('processCardPaymentBtn');
+
+      const holder = holderEl ? holderEl.value.trim() : '';
+      const rawNum = numEl ? numEl.value.replace(/\D/g, '') : '';
+      const exp = expEl ? expEl.value.trim() : '';
+      const rawCvv = cvvEl ? cvvEl.value.replace(/\D/g, '') : '';
+
+      let errMsg = '';
+      if (holder.length < 3) {
+        errMsg = 'Ingresa el nombre completo del titular de la tarjeta.';
+      } else if (rawNum.length < 13 || rawNum.length > 19) {
+        errMsg = 'Ingresa un número de tarjeta válido (entre 13 y 19 dígitos).';
+      } else if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(exp)) {
+        errMsg = 'Ingresa una fecha de vencimiento válida en formato MM/AA.';
+      } else if (rawCvv.length < 3 || rawCvv.length > 4) {
+        errMsg = 'Ingresa un código CVV válido de 3 o 4 dígitos.';
+      }
+
+      if (errMsg) {
+        if (errorEl) {
+          errorEl.textContent = errMsg;
+          errorEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (errorEl) errorEl.classList.add('hidden');
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerHTML = `<div class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div><span>Validando tarjeta...</span>`;
+      }
+
+      setTimeout(() => {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.innerHTML = `<i data-lucide="lock" class="w-4 h-4"></i><span>Procesar pago</span>`;
+        }
+        markSimulatedPaymentApproved();
+      }, 450);
+    }
+
+    function confirmSimulatedAltPayment() {
+      const btnEl = document.getElementById('confirmAltPaymentBtn');
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerHTML = `<div class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div><span>Verificando pago...</span>`;
+      }
+
+      setTimeout(() => {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i><span>Confirmar pago simulado</span>`;
+        }
+        markSimulatedPaymentApproved();
+      }, 350);
+    }
+
+    function handleCheckoutReceiptChange(event) {
+      const file = event.target && event.target.files ? event.target.files[0] : null;
+      const previewBox = document.getElementById('receiptPreviewBox');
+      const imgPreview = document.getElementById('receiptImagePreview');
+      const pdfIcon = document.getElementById('receiptPdfIcon');
+      const fileNameEl = document.getElementById('receiptFileName');
+      const receiptErr = document.getElementById('receiptUploadError');
+
+      if (!file) {
+        checkoutState.receiptFileName = '';
+        checkoutState.receiptDataUrl = '';
+        checkoutState.receiptIsImage = false;
+        if (previewBox) previewBox.classList.add('hidden');
+        return;
+      }
+
+      checkoutState.receiptFileName = file.name;
+      if (receiptErr) receiptErr.classList.add('hidden');
+      if (fileNameEl) fileNameEl.textContent = file.name;
+      if (previewBox) previewBox.classList.remove('hidden');
+
+      if (file.type && file.type.startsWith('image/')) {
+        checkoutState.receiptIsImage = true;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          checkoutState.receiptDataUrl = e.target.result;
+          if (imgPreview) {
+            imgPreview.src = e.target.result;
+            imgPreview.classList.remove('hidden');
+          }
+          if (pdfIcon) pdfIcon.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+      } else {
+        checkoutState.receiptIsImage = false;
+        checkoutState.receiptDataUrl = '';
+        if (imgPreview) imgPreview.classList.add('hidden');
+        if (pdfIcon) pdfIcon.classList.remove('hidden');
+      }
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function proceedToShippingStep() {
+      const receiptErr = document.getElementById('receiptUploadError');
+      if (!checkoutState.paymentApproved) {
+        alert('Primero completa y aprueba el método de pago simulado.');
+        return;
+      }
+      if (!checkoutState.receiptFileName) {
+        if (receiptErr) {
+          receiptErr.textContent = 'Adjunta tu comprobante de pago (imagen o PDF) antes de continuar a los datos de envío.';
+          receiptErr.classList.remove('hidden');
+        }
+        return;
+      }
+      if (receiptErr) receiptErr.classList.add('hidden');
+      showCheckoutSection('shipping');
+    }
+
+    function backToPaymentStep() {
+      showCheckoutSection('payment');
+      if (checkoutState.paymentApproved) {
+        markSimulatedPaymentApproved();
+      }
+    }
+
+    function submitCheckoutShippingForm(event) {
+      event.preventDefault();
+
+      const fullName = document.getElementById('shipFullName')?.value.trim() || '';
+      const idNumber = document.getElementById('shipIdNumber')?.value.trim() || '';
+      const phone = document.getElementById('shipPhone')?.value.trim() || '';
+      const cityProvince = document.getElementById('shipCityProvince')?.value.trim() || '';
+      const address = document.getElementById('shipAddress')?.value.trim() || '';
+      const reference = document.getElementById('shipReference')?.value.trim() || '';
+      const errorEl = document.getElementById('shippingFormError');
+
+      if (!fullName || !idNumber || !phone || !cityProvince || !address || !reference) {
+        if (errorEl) {
+          errorEl.textContent = 'Por favor completa todos los campos obligatorios de envío y facturación.';
+          errorEl.classList.remove('hidden');
+        }
+        return;
+      }
+      if (errorEl) errorEl.classList.add('hidden');
+
+      checkoutState.shipping = { fullName, idNumber, phone, cityProvince, address, reference };
+
+      // Generar número de pedido simulado
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      checkoutState.orderNumber = `PSD-${y}${m}${d}-${rand}`;
+
+      renderOrderConfirmationAndManuals();
+      showCheckoutSection('confirmation');
+    }
+
+    function renderOrderConfirmationAndManuals() {
+      const orderNumEl = document.getElementById('generatedOrderNumber');
+      const totalEl = document.getElementById('confirmationTotalUsd');
+      const summaryEl = document.getElementById('confirmationOrderSummary');
+      const manualsContainer = document.getElementById('orderManualsContainer');
+
+      if (orderNumEl) orderNumEl.textContent = `Pedido #${checkoutState.orderNumber}`;
+      if (totalEl) totalEl.textContent = `$${checkoutState.subtotal.toFixed(2)} USD`;
+
+      if (summaryEl) {
+        summaryEl.innerHTML = `
+          <p><strong class="text-brand-navy">Cliente:</strong> ${escapeHtml(checkoutState.shipping.fullName)} (${escapeHtml(checkoutState.shipping.idNumber)})</p>
+          <p><strong class="text-brand-navy">Envío:</strong> ${escapeHtml(checkoutState.shipping.cityProvince)} — ${escapeHtml(checkoutState.shipping.address)} (${escapeHtml(checkoutState.shipping.reference)})</p>
+          <p><strong class="text-brand-navy">Pago Simulado:</strong> ${escapeHtml(checkoutState.paymentMethod)} • <strong class="text-brand-navy">Comprobante:</strong> ${escapeHtml(checkoutState.receiptFileName)}</p>
+        `;
+      }
+
+      if (manualsContainer) {
+        manualsContainer.innerHTML = '';
+        checkoutState.items.forEach((item) => {
+          const manualPath = item.manualUrl || resolveProductManual(item);
+          const fileName = manualPath.split('/').pop();
+          const card = document.createElement('div');
+          card.className = 'p-3.5 rounded-xl bg-brand-surface border border-brand-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+          card.innerHTML = `
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-brand-navy text-white text-[10px] font-bold">x${item.quantity}</span>
+                <p class="text-xs font-bold text-brand-navy truncate">${escapeHtml(item.name)}</p>
+              </div>
+              <p class="text-[11px] text-brand-gray-500 mt-1 flex items-center gap-1 truncate">
+                <i data-lucide="file-text" class="w-3.5 h-3.5 text-brand-red flex-shrink-0"></i>
+                <span>Manual de instalación y uso: ${escapeHtml(fileName)}</span>
+              </p>
+            </div>
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <a href="${manualPath}" target="_blank" rel="noopener noreferrer"
+                 class="px-3 py-2 rounded-lg bg-white border border-brand-gray-300 hover:border-brand-navy text-brand-navy text-xs font-semibold transition-colors inline-flex items-center gap-1.5">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <span>Ver PDF</span>
+              </a>
+              <a href="${manualPath}" download="${escapeHtml(fileName)}"
+                 class="px-3 py-2 rounded-lg bg-brand-navy hover:bg-brand-navy-light text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5 shadow-sm">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Descargar</span>
+              </a>
+            </div>
+          `;
+          manualsContainer.appendChild(card);
+        });
+      }
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function finalizeCheckoutAndSendWhatsApp() {
+      if (!checkoutState.items || checkoutState.items.length === 0) return;
+
+      const finalBtn = document.getElementById('finalSendWhatsAppBtn');
+      const originalHtml = finalBtn ? finalBtn.innerHTML : '';
+
+      if (finalBtn) {
+        finalBtn.disabled = true;
+        finalBtn.innerHTML = `
+          <div class="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+          <span>Procesando pedido y actualizando stock...</span>
+        `;
+      }
+
+      try {
+        // Descontar stock real en Supabase por cada producto comprado
+        if (supabaseClient) {
+          for (const item of checkoutState.items) {
+            const requestedQty = parseInt(item.cantidad || item.quantity || 1);
+            const { data, error } = await supabaseClient.rpc('descontar_stock', {
+              p_id: item.id,
+              p_cantidad: requestedQty
+            });
+
+            if (error || data === false) {
+              console.warn(`Error al descontar stock para "${item.name}" (ID ${item.id}):`, error, data);
+              alert(`¡Atención! El stock del producto "${item.name}" ha cambiado o es insuficiente para las ${requestedQty} unidad(es) seleccionadas. Se recargará el inventario actualizado.`);
+              await fetchProductsFromSupabase();
+              return;
+            }
+          }
+        }
+
+        // Construir mensaje completo de WhatsApp codificado con encodeURIComponent
+        const phoneNumber = "593994686658";
+        const origin = (window.location.origin && window.location.origin !== 'null')
+          ? window.location.origin
+          : 'https://psd-importaciones.vercel.app';
+
+        let message = "¡Hola PSD Importaciones! Confirmo mi pedido desde su tienda web:\n\n";
+        message += `🧾 *NÚMERO DE ORDEN:* ${checkoutState.orderNumber}\n`;
+        message += `💳 *MÉTODO DE PAGO SIMULADO:* ${checkoutState.paymentMethod} (Pago aprobado)\n`;
+        message += `📎 *COMPROBANTE ADJUNTO:* ${checkoutState.receiptFileName}\n\n`;
+
+        message += `📦 *DETALLE DE PRODUCTOS:*\n`;
+        let subtotal = 0;
+        checkoutState.items.forEach((item, index) => {
+          const qty = parseInt(item.cantidad || item.quantity || 1);
+          const itemTotal = item.price * qty;
+          subtotal += itemTotal;
+          message += `${index + 1}. *${item.name}*\n`;
+          message += `   • Cantidad: ${qty}\n`;
+          message += `   • Precio Unitario: $${item.price.toFixed(2)}\n`;
+          message += `   • Total ítem: $${itemTotal.toFixed(2)}\n`;
+        });
+
+        message += `-----------------------------\n`;
+        message += `*TOTAL CONFIRMADO:* $${subtotal.toFixed(2)} USD\n`;
+        message += `-----------------------------\n\n`;
+
+        message += `🚚 *DATOS COMPLETOS DE ENVÍO:*\n`;
+        message += `• Nombre y apellido: ${checkoutState.shipping.fullName}\n`;
+        message += `• Cédula o RUC: ${checkoutState.shipping.idNumber}\n`;
+        message += `• Teléfono / WhatsApp: ${checkoutState.shipping.phone}\n`;
+        message += `• Ciudad y Provincia: ${checkoutState.shipping.cityProvince}\n`;
+        message += `• Dirección exacta: ${checkoutState.shipping.address}\n`;
+        message += `• Referencia: ${checkoutState.shipping.reference}\n\n`;
+
+        message += `📘 *MANUALES PDF E INSTRUCCIONES DE INSTALACIÓN/USO:*\n`;
+        checkoutState.items.forEach((item, index) => {
+          const manualPath = item.manualUrl || resolveProductManual(item);
+          const fullManualUrl = origin + manualPath;
+          message += `${index + 1}. ${item.name}:\n   ${fullManualUrl}\n`;
+        });
+        message += `\nPor favor indíquenme confirmación para despacho o instalación. ¡Gracias!`;
+
+        const encodedMessage = encodeURIComponent(message);
+        const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+        window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+
+        // Vaciar carrito, limpiar localStorage y actualizar contador del header a 0
+        cart = [];
+        saveCartToStorage();
+        updateCartUI();
+
+        // Cerrar modal de checkout y drawer del carrito
+        closeCheckoutModal();
+        closeCart();
+
+        // Mostrar notificación visual de éxito
+        showOrderSuccessToast(`¡Pedido ${checkoutState.orderNumber} enviado a WhatsApp! Tu carrito se vació y el inventario se actualizó.`);
+
+        // Recargar catálogo desde Supabase
+        await fetchProductsFromSupabase();
+
+      } catch (err) {
+        console.error('Error al finalizar el pedido y enviar a WhatsApp:', err);
+        alert('Ocurrió un problema de comunicación al procesar la compra. Por favor verifica tu conexión e intenta de nuevo.');
+      } finally {
+        if (finalBtn) {
+          finalBtn.disabled = false;
+          finalBtn.innerHTML = originalHtml;
+        }
+        if (window.lucide) {
+          window.lucide.createIcons();
+        }
+      }
+    }
+
+    // Exponer funciones del flujo de checkout globalmente para eventos onclick inline
+    window.openCheckoutModal = openCheckoutModal;
+    window.closeCheckoutModal = closeCheckoutModal;
+    window.selectCheckoutPaymentMethod = selectCheckoutPaymentMethod;
+    window.resetPaymentSimulation = resetPaymentSimulation;
+    window.processSimulatedCardPayment = processSimulatedCardPayment;
+    window.confirmSimulatedAltPayment = confirmSimulatedAltPayment;
+    window.handleCheckoutReceiptChange = handleCheckoutReceiptChange;
+    window.proceedToShippingStep = proceedToShippingStep;
+    window.backToPaymentStep = backToPaymentStep;
+    window.submitCheckoutShippingForm = submitCheckoutShippingForm;
+    window.finalizeCheckoutAndSendWhatsApp = finalizeCheckoutAndSendWhatsApp;
+
     // 6. Listeners y Eventos de Usuario
     function setupEventListeners() {
       // Apertura y cierre de carrito
       cartBtn.addEventListener('click', openCart);
       closeCartBtn.addEventListener('click', closeCart);
       cartBackdrop.addEventListener('click', closeCart);
-      checkoutWhatsAppBtn.addEventListener('click', generateWhatsAppOrder);
+      checkoutWhatsAppBtn.addEventListener('click', openCheckoutModal);
 
-      // Cierre con tecla Escape (Carrito y Ficha Técnica)
+      // Formato automático para tarjeta y vencimiento en checkout simulado
+      const cardNumberInput = document.getElementById('cardNumberInput');
+      if (cardNumberInput) {
+        cardNumberInput.addEventListener('input', (e) => {
+          const digits = e.target.value.replace(/\D/g, '').slice(0, 19);
+          e.target.value = digits.replace(/(.{4})/g, '$1 ').trim();
+        });
+      }
+      const cardExpiryInput = document.getElementById('cardExpiryInput');
+      if (cardExpiryInput) {
+        cardExpiryInput.addEventListener('input', (e) => {
+          const digits = e.target.value.replace(/\D/g, '').slice(0, 4);
+          e.target.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+        });
+      }
+
+      // Cierre con tecla Escape (Carrito, Ficha Técnica y Checkout)
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           closeCart();
           closeProductFicha();
+          closeCheckoutModal();
         }
       });
 
