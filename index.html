@@ -76,10 +76,16 @@
   }
   </script>
 
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <!-- Google Fonts: Plus Jakarta Sans & Inter (con preconnect y display=swap) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Preconnect y Preload de recursos críticos -->
+  <link rel="preconnect" href="https://fydstfkoxdksxjzgzgcs.supabase.co" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <link rel="dns-prefetch" href="https://unpkg.com">
+  <link rel="preload" as="image" href="img/hero-hikvision-psd.jpg" fetchpriority="high">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -122,11 +128,11 @@
     }
   </script>
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Lucide Icons (no bloqueante) -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
 
-  <!-- Supabase JS Client Oficial CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Supabase JS Client Oficial CDN (con defer para no bloquear el primer render) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 
   <style>
     /* Estilos personalizados y utilidades visuales */
@@ -302,6 +308,7 @@
         <!-- Logo Oficial -->
         <a href="#" class="flex items-center group focus:outline-none py-1" aria-label="PSD Importaciones - Inicio">
           <img src="logo.png" 
+               decoding="async"
                alt="PSD Importaciones - Mayorista en seguridad electrónica, cámaras CCTV y software en Ibarra Ecuador" 
                class="h-10 sm:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105">
         </a>
@@ -463,6 +470,8 @@
               <!-- Imagen Oficial de Portada -->
               <div class="relative rounded-2xl overflow-hidden aspect-[16/9] bg-slate-950 border border-white/10 group">
                 <img src="img/hero-hikvision-psd.jpg" 
+                     fetchpriority="high"
+                     decoding="async"
                      alt="PSD Importaciones - Aliado Estratégico Hikvision en Ibarra Ecuador. Tecnología y Seguridad Sin Límites." 
                      class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
                 <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/60 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity"></div>
@@ -789,7 +798,7 @@
     <!-- Drawer Header -->
     <div class="p-4 sm:p-5 border-b border-brand-gray-200 flex items-center justify-between bg-brand-surface">
       <div class="flex items-center space-x-3">
-        <img src="logo.png" alt="PSD Importaciones" class="h-7 w-auto object-contain">
+        <img src="logo.png" alt="PSD Importaciones" loading="lazy" decoding="async" class="h-7 w-auto object-contain">
         <h3 class="font-heading font-bold text-base sm:text-lg text-brand-navy">Tu Carrito de Pedido</h3>
       </div>
       <button id="closeCartBtn" 
@@ -869,6 +878,8 @@
       <div class="overflow-y-auto p-4 sm:p-6 flex-grow bg-slate-950 flex items-center justify-center custom-scrollbar">
         <img id="fichaModalImage" 
              src="" 
+             loading="lazy"
+             decoding="async"
              alt="Ficha técnica de producto PSD Importaciones" 
              class="w-full h-auto max-h-[68vh] object-contain rounded-xl shadow-lg border border-white/10 transition-transform duration-300">
       </div>
@@ -1117,7 +1128,7 @@
 
               <!-- Previsualización / Nombre del Comprobante -->
               <div id="receiptPreviewBox" class="hidden p-3 rounded-xl bg-blue-50/70 border border-blue-200 flex items-center gap-3">
-                <img id="receiptImagePreview" src="" alt="Vista previa comprobante" class="hidden w-14 h-14 object-cover rounded-lg border border-brand-gray-200 bg-white flex-shrink-0">
+                <img id="receiptImagePreview" src="" loading="lazy" decoding="async" alt="Vista previa comprobante" class="hidden w-14 h-14 object-cover rounded-lg border border-brand-gray-200 bg-white flex-shrink-0">
                 <div id="receiptPdfIcon" class="hidden w-12 h-12 rounded-lg bg-red-100 text-brand-red flex items-center justify-center flex-shrink-0">
                   <i data-lucide="file-text" class="w-6 h-6"></i>
                 </div>
@@ -1257,6 +1268,8 @@
         <div class="space-y-4">
           <div class="inline-block bg-white px-3.5 py-2.5 rounded-xl shadow-md border-2 border-white">
             <img src="logo.png" 
+                 loading="lazy"
+                 decoding="async"
                  alt="PSD Importaciones - Mayorista en seguridad electrónica y software" 
                  class="h-10 sm:h-11 w-auto object-contain">
           </div>
@@ -1403,13 +1416,18 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_TbqodWZZhxkdjCTsDlzjjQ_YZdFnwe7';
 
     let supabaseClient = null;
-    if (window.supabase && typeof window.supabase.createClient === 'function') {
-      try {
-        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      } catch (err) {
-        console.warn('Error inicializando Supabase Client:', err);
+    function initSupabaseClient() {
+      if (supabaseClient) return supabaseClient;
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        try {
+          supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        } catch (err) {
+          console.warn('Error inicializando Supabase Client:', err);
+        }
       }
+      return supabaseClient;
     }
+    initSupabaseClient();
 
     // Mapa de Imágenes Oficiales del Catálogo de Productos
     const PRODUCT_IMAGES = {
@@ -1552,11 +1570,24 @@
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
 
-    // Inicialización al cargar la página
+    // Inicialización al cargar la página (no bloquea el primer renderizado del Hero)
     document.addEventListener('DOMContentLoaded', () => {
+      initSupabaseClient();
       loadCartFromStorage();
       setupEventListeners();
-      fetchProductsFromSupabase();
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+      // Diferir la consulta de catálogo y Realtime para no bloquear el primer paint del Hero
+      const scheduleCatalogLoad = () => {
+        initSupabaseClient();
+        fetchProductsFromSupabase();
+      };
+      if (typeof window.requestAnimationFrame === 'function') {
+        window.requestAnimationFrame(() => setTimeout(scheduleCatalogLoad, 0));
+      } else {
+        setTimeout(scheduleCatalogLoad, 0);
+      }
     });
 
     // 2. Consulta y Sincronización en Tiempo Real con Supabase
@@ -1564,6 +1595,7 @@
 
     async function fetchProductsFromSupabase(isBackgroundRefresh = false) {
       if (!productGrid) return;
+      initSupabaseClient();
 
       // Estado de Carga Limpio en la carga inicial (no en refrescos de fondo)
       if (!isBackgroundRefresh && (!PRODUCTS || PRODUCTS.length === 0 || productGrid.children.length === 0)) {
@@ -1738,6 +1770,7 @@
                  onerror="this.onerror=null; this.src=(PRODUCT_IMAGES && PRODUCT_IMAGES[${product.id}]) ? PRODUCT_IMAGES[${product.id}] : 'img/kit-hikvision.jpg';"
                  alt="${product.alt || product.name}" 
                  loading="lazy"
+                 decoding="async"
                  class="w-full h-full object-cover group-hover/img:scale-110 transition-transform duration-500 ease-out ${stockQty === 0 ? 'grayscale' : ''}">
             <span class="absolute top-3 left-3 bg-brand-navy/90 backdrop-blur-sm text-white text-[11px] font-semibold uppercase px-2.5 py-1 rounded-md tracking-wider shadow-sm z-10">
               ${product.category}
@@ -1892,6 +1925,8 @@
             <img src="${item.image}" 
                  onerror="this.onerror=null; this.src=(PRODUCT_IMAGES && PRODUCT_IMAGES[${item.id}]) ? PRODUCT_IMAGES[${item.id}] : 'img/kit-hikvision.jpg';"
                  alt="${item.alt || item.name}" 
+                 loading="lazy"
+                 decoding="async"
                  class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 object-cover rounded-lg bg-white border border-brand-gray-200">
             
             <div class="flex-grow min-w-0">
