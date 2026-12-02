@@ -760,6 +760,34 @@
             <div class="hs-form-frame" data-region="na1" data-form-id="a9982fb1-8fc4-446c-bec7-299370742bd2" data-portal-id="52374618"></div>
           </div>
 
+          <!-- Recuadro de Confirmación y Descarga Directa de Guía PDF (Oculto inicialmente hasta onFormSubmitted) -->
+          <div id="hubspotGuideSuccessBox"
+               class="hidden mt-6 p-5 sm:p-6 rounded-2xl bg-brand-navy text-white border-2 border-brand-red shadow-xl transition-all duration-300"
+               role="status"
+               aria-live="polite">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-brand-red text-white flex items-center justify-center flex-shrink-0 shadow-md">
+                  <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <p class="font-heading font-extrabold text-sm sm:text-base text-white leading-snug">
+                    ¡Gracias por registrarte! Tu Guía Práctica de Seguridad Electrónica 2026 está lista.
+                  </p>
+                  <p class="text-xs text-brand-gray-300 mt-1">
+                    Descarga tu ejemplar gratuito con recomendaciones técnicas para hogares y negocios en Ecuador.
+                  </p>
+                </div>
+              </div>
+              <a href="/guia-seguridad-electronica-2026.pdf"
+                 download="Guia-Seguridad-Electronica-PSD-2026.pdf"
+                 class="btn-shimmer inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-xs sm:text-sm font-bold shadow-lg transition-all active:scale-95 flex-shrink-0 border border-white/20">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Descargar Guía PDF</span>
+              </a>
+            </div>
+          </div>
+
           <!-- Micro-beneficios Persuasivos de Cierre -->
           <div class="mt-8 pt-6 border-t border-brand-gray-100 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
             <div class="flex items-center justify-center gap-2 text-xs font-semibold text-brand-navy">
@@ -2823,6 +2851,41 @@
         });
       }
     }
+
+    // 7. Listener oficial de envío exitoso en HubSpot (onFormSubmitted) para mostrar descarga de Guía PDF
+    (function setupHubSpotGuideDownload() {
+      function showHubSpotGuideBox() {
+        const guideBox = document.getElementById('hubspotGuideSuccessBox');
+        if (!guideBox) return;
+        guideBox.classList.remove('hidden');
+        if (window.lucide) {
+          window.lucide.createIcons();
+        }
+        try {
+          guideBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (e) {}
+      }
+
+      // Evento oficial postMessage hsFormCallback -> onFormSubmitted
+      window.addEventListener('message', (event) => {
+        let payload = event.data;
+        if (typeof payload === 'string') {
+          try {
+            payload = JSON.parse(payload);
+          } catch (e) {
+            return;
+          }
+        }
+        if (payload && payload.type === 'hsFormCallback' && payload.eventName === 'onFormSubmitted') {
+          showHubSpotGuideBox();
+        }
+      });
+
+      // Soporte adicional para eventos nativos de HubSpot Forms Embed v4 (.hs-form-frame)
+      window.addEventListener('hs-form-event:on-submission:success', () => {
+        showHubSpotGuideBox();
+      });
+    })();
   </script>
 </body>
 </html>
