@@ -1464,6 +1464,31 @@
       6: "img/soporte.jpg"
     };
 
+    // Imágenes adicionales de carrusel (únicamente para Kit Cámaras, Cámara Wi-Fi y Biométrico)
+    const PRODUCT_CAROUSEL_EXTRAS = {
+      1: ["img/carrusel/kit-hikvision-2.jpg", "img/carrusel/kit-hikvision-3.jpg"],
+      2: ["img/carrusel/camara-ezviz-2.jpg", "img/carrusel/camara-ezviz-3.jpg"],
+      3: ["img/carrusel/biometrico-2.jpg", "img/carrusel/biometrico-3.jpg"]
+    };
+
+    function getProductCarouselImages(product) {
+      if (!product) return null;
+      let extras = PRODUCT_CAROUSEL_EXTRAS[product.id] || null;
+      if (!extras) {
+        const name = (product.name || product.nombre || '').toLowerCase();
+        if (name.includes('ezviz') || (name.includes('wi-fi') && name.includes('360'))) {
+          extras = PRODUCT_CAROUSEL_EXTRAS[2];
+        } else if (name.includes('biom') || name.includes('asistencia')) {
+          extras = PRODUCT_CAROUSEL_EXTRAS[3];
+        } else if (name.includes('kit') && (name.includes('hikvision') || name.includes('cámaras') || name.includes('camaras'))) {
+          extras = PRODUCT_CAROUSEL_EXTRAS[1];
+        }
+      }
+      if (!extras || extras.length === 0) return null;
+      const primary = product.image || PRODUCT_IMAGES[product.id] || extras[0];
+      return Array.from(new Set([primary, ...extras]));
+    }
+
     // Mapa de Fichas Técnicas Oficiales por ID de Producto
     const PRODUCT_FICHAS = {
       1: "img/fichas/ficha-1-kit-hikvision.jpg",
@@ -1705,9 +1730,56 @@
       }
     }
 
+    // 3. Controlador de Carrusel para productos seleccionados (Kit CCTV, Cámara Wi-Fi y Biométrico)
+    let productCarouselTimers = [];
+    const productCarouselState = {};
+
+    function clearProductCarousels() {
+      productCarouselTimers.forEach(timerId => clearInterval(timerId));
+      productCarouselTimers = [];
+    }
+
+    function setProductCarouselSlide(productId, targetIndex) {
+      const state = productCarouselState[productId];
+      if (!state || !state.total) return;
+
+      const nextIndex = ((targetIndex % state.total) + state.total) % state.total;
+      state.index = nextIndex;
+
+      const slides = document.querySelectorAll(`[data-carousel-slide="${productId}"]`);
+      slides.forEach((imgEl, idx) => {
+        if (idx === nextIndex) {
+          imgEl.classList.remove('opacity-0', 'pointer-events-none');
+          imgEl.classList.add('opacity-100');
+        } else {
+          imgEl.classList.remove('opacity-100');
+          imgEl.classList.add('opacity-0', 'pointer-events-none');
+        }
+      });
+
+      const dots = document.querySelectorAll(`[data-carousel-dot="${productId}"]`);
+      dots.forEach((dotEl, idx) => {
+        if (idx === nextIndex) {
+          dotEl.className = 'w-4 h-1.5 rounded-full bg-white transition-all duration-300';
+        } else {
+          dotEl.className = 'w-1.5 h-1.5 rounded-full bg-white/45 hover:bg-white/80 transition-all duration-300';
+        }
+      });
+    }
+
+    function stepProductCarouselSlide(productId, delta) {
+      const state = productCarouselState[productId];
+      if (!state) return;
+      setProductCarouselSlide(productId, state.index + delta);
+    }
+
+    window.setProductCarouselSlide = setProductCarouselSlide;
+    window.stepProductCarouselSlide = stepProductCarouselSlide;
+
     // 3. Renderizado del Catálogo de Productos con Stock Dinámico
     function renderProducts() {
       if (!productGrid) return;
+      clearProductCarousels();
       
       const filtered = currentCategory === 'all' 
         ? PRODUCTS 
@@ -1726,7 +1798,7 @@
         return;
       }
 
-      filtered.forEach(product => {
+      filtered.forEach((product, cardIdx) => {
         const card = document.createElement('article');
         card.className = "bg-white rounded-2xl border border-brand-gray-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col group";
         
@@ -1786,22 +1858,71 @@
           `;
         }
 
-        card.innerHTML = `
-          <!-- Imagen del Producto con Alt SEO Descriptivo (Clic para ver Ficha Técnica) -->
-          <div class="relative aspect-[4/3] bg-brand-gray-100 overflow-hidden cursor-pointer group/img" 
-               onclick="openProductFicha(${product.id})" 
-               title="Clic para ver la ficha técnica oficial">
+        const carouselImages = getProductCarouselImages(product);
+        let mediaInnerHtml = '';
+
+        if (carouselImages && carouselImages.length > 1) {
+          productCarouselState[product.id] = { index: 0, total: carouselImages.length, paused: false };
+
+          const slidesHtml = carouselImages.map((imgSrc, idx) => `
+            <img src="${imgSrc}"
+                 data-carousel-slide="${product.id}"
+                 onerror="this.onerror=null; this.src=(PRODUCT_IMAGES && PRODUCT_IMAGES[${product.id}]) ? PRODUCT_IMAGES[${product.id}] : 'img/kit-hikvision.jpg';"
+                 alt="${product.alt || product.name} - Vista ${idx + 1}"
+                 loading="lazy"
+                 decoding="async"
+                 class="absolute inset-0 w-full h-full ${idx === 0 ? 'object-cover opacity-100' : 'object-contain bg-white p-1 opacity-0 pointer-events-none'} group-hover/img:scale-105 transition-all duration-700 ease-out ${stockQty === 0 ? 'grayscale' : ''}">
+          `).join('');
+
+          const dotsHtml = carouselImages.map((_, idx) => `
+            <button type="button"
+                    data-carousel-dot="${product.id}"
+                    onclick="event.stopPropagation(); setProductCarouselSlide(${product.id}, ${idx});"
+                    aria-label="Ver foto ${idx + 1}"
+                    class="${idx === 0 ? 'w-4 h-1.5 rounded-full bg-white' : 'w-1.5 h-1.5 rounded-full bg-white/45 hover:bg-white/80'} transition-all duration-300"></button>
+          `).join('');
+
+          mediaInnerHtml = `
+            ${slidesHtml}
+            <button type="button"
+                    onclick="event.stopPropagation(); stepProductCarouselSlide(${product.id}, -1);"
+                    aria-label="Foto anterior"
+                    class="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-brand-navy/70 hover:bg-brand-red text-white flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-all shadow-md">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button type="button"
+                    onclick="event.stopPropagation(); stepProductCarouselSlide(${product.id}, 1);"
+                    aria-label="Foto siguiente"
+                    class="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-brand-navy/70 hover:bg-brand-red text-white flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-all shadow-md">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+            <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-navy/70 backdrop-blur-sm shadow-sm">
+              ${dotsHtml}
+            </div>
+          `;
+        } else {
+          mediaInnerHtml = `
             <img src="${product.image}" 
                  onerror="this.onerror=null; this.src=(PRODUCT_IMAGES && PRODUCT_IMAGES[${product.id}]) ? PRODUCT_IMAGES[${product.id}] : 'img/kit-hikvision.jpg';"
                  alt="${product.alt || product.name}" 
                  loading="lazy"
                  decoding="async"
                  class="w-full h-full object-cover group-hover/img:scale-110 transition-transform duration-500 ease-out ${stockQty === 0 ? 'grayscale' : ''}">
+          `;
+        }
+
+        card.innerHTML = `
+          <!-- Imagen del Producto con Alt SEO Descriptivo (Clic para ver Ficha Técnica) -->
+          <div class="relative aspect-[4/3] bg-brand-gray-100 overflow-hidden cursor-pointer group/img" 
+               data-product-media="${product.id}"
+               onclick="openProductFicha(${product.id})" 
+               title="Clic para ver la ficha técnica oficial">
+            ${mediaInnerHtml}
             <span class="absolute top-3 left-3 bg-brand-navy/90 backdrop-blur-sm text-white text-[11px] font-semibold uppercase px-2.5 py-1 rounded-md tracking-wider shadow-sm z-10">
               ${product.category}
             </span>
             <!-- Overlay visual al pasar el cursor sobre la foto -->
-            <div class="absolute inset-0 bg-brand-navy/40 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center p-3 pointer-events-none">
+            <div class="absolute inset-0 bg-brand-navy/40 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center p-3 pointer-events-none z-10">
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 text-brand-navy text-xs font-bold shadow-lg transform scale-90 group-hover/img:scale-100 transition-transform">
                 <i data-lucide="file-text" class="w-4 h-4 text-brand-red"></i>
                 <span>Ver Ficha Técnica</span>
@@ -1841,6 +1962,25 @@
         `;
 
         productGrid.appendChild(card);
+
+        if (carouselImages && carouselImages.length > 1) {
+          const mediaContainer = card.querySelector(`[data-product-media="${product.id}"]`);
+          if (mediaContainer) {
+            mediaContainer.addEventListener('mouseenter', () => {
+              if (productCarouselState[product.id]) productCarouselState[product.id].paused = true;
+            });
+            mediaContainer.addEventListener('mouseleave', () => {
+              if (productCarouselState[product.id]) productCarouselState[product.id].paused = false;
+            });
+          }
+          const timerId = setInterval(() => {
+            const st = productCarouselState[product.id];
+            if (st && !st.paused) {
+              stepProductCarouselSlide(product.id, 1);
+            }
+          }, 3200 + (cardIdx * 450));
+          productCarouselTimers.push(timerId);
+        }
       });
 
       if (window.lucide) {
