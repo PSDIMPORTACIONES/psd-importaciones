@@ -595,6 +595,9 @@
             <button class="filter-btn px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-white text-brand-gray-600 border border-brand-gray-200 hover:border-brand-gray-400" data-category="Cámaras CCTV">
               Cámaras CCTV
             </button>
+            <button class="filter-btn px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-white text-brand-gray-600 border border-brand-gray-200 hover:border-brand-gray-400" data-category="Biométrico">
+              Biométrico
+            </button>
             <button class="filter-btn px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-white text-brand-gray-600 border border-brand-gray-200 hover:border-brand-gray-400" data-category="Computación">
               Computación
             </button>
@@ -1554,7 +1557,7 @@
       {
         id: 3,
         name: "Reloj Biométrico Hikvision Control de Asistencia",
-        category: "Software y Facturación",
+        category: "Biométrico",
         price: 145.00,
         stock: 5, // En stock (>3)
         image: "img/biometrico.jpg",
@@ -1680,10 +1683,15 @@
               const rawImg = item.imagen || item.image || '';
               const fallbackImg = PRODUCT_IMAGES[item.id] || 'img/kit-hikvision.jpg';
               const cleanImg = (rawImg && !rawImg.includes('unsplash.com')) ? rawImg : fallbackImg;
+              const rawName = item.nombre || item.name || 'Producto sin nombre';
+              let cleanCategory = item.categoria || item.category || 'General';
+              if (item.id === 3 || rawName.toLowerCase().includes('biom')) {
+                cleanCategory = 'Biométrico';
+              }
               const mappedItem = {
                 id: item.id,
-                name: item.nombre || item.name || 'Producto sin nombre',
-                category: item.categoria || item.category || 'General',
+                name: rawName,
+                category: cleanCategory,
                 price: parseFloat(item.precio || item.price || 0),
                 stock: (item.stock !== undefined && item.stock !== null) ? parseInt(item.stock) : 0,
                 image: cleanImg,
