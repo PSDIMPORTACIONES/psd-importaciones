@@ -733,8 +733,18 @@
     </section>
 
     <!-- Sección de Identidad de Marca: Quiénes Somos, Misión, Visión y Valores -->
-    <section id="identidad" class="py-16 sm:py-24 bg-white border-t border-brand-gray-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="identidad" class="relative overflow-hidden py-16 sm:py-24 bg-white border-t border-brand-gray-200">
+      <!-- Marca de Agua Corporativa de Fondo -->
+      <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+        <img src="img/marca-agua-identidad.jpg"
+             alt=""
+             loading="lazy"
+             decoding="async"
+             class="w-full h-full object-cover object-center opacity-[0.09] sm:opacity-[0.11]">
+        <div class="absolute inset-0 bg-gradient-to-b from-white/80 via-white/30 to-white/80"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Nivel 1: Encabezado Quiénes Somos + Introducción -->
         <div class="max-w-3xl mx-auto text-center">
@@ -750,7 +760,7 @@
         <!-- Nivel 1 (continuación): Tarjetas Lado a Lado de Misión y Visión -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mt-10 sm:mt-12">
           <!-- Tarjeta Misión -->
-          <article class="bg-brand-surface rounded-2xl border border-brand-gray-200 border-t-4 border-t-brand-navy p-6 sm:p-8 shadow-sm hover:shadow-md transition-all flex flex-col">
+          <article class="bg-brand-surface/90 backdrop-blur-[2px] rounded-2xl border border-brand-gray-200 border-t-4 border-t-brand-navy p-6 sm:p-8 shadow-sm hover:shadow-md transition-all flex flex-col">
             <div class="flex items-center gap-3.5 mb-4">
               <div class="w-11 h-11 rounded-xl bg-brand-navy text-white flex items-center justify-center flex-shrink-0 shadow-sm">
                 <i data-lucide="target" class="w-5 h-5"></i>
@@ -763,7 +773,7 @@
           </article>
 
           <!-- Tarjeta Visión -->
-          <article class="bg-brand-surface rounded-2xl border border-brand-gray-200 border-t-4 border-t-brand-red p-6 sm:p-8 shadow-sm hover:shadow-md transition-all flex flex-col">
+          <article class="bg-brand-surface/90 backdrop-blur-[2px] rounded-2xl border border-brand-gray-200 border-t-4 border-t-brand-red p-6 sm:p-8 shadow-sm hover:shadow-md transition-all flex flex-col">
             <div class="flex items-center gap-3.5 mb-4">
               <div class="w-11 h-11 rounded-xl bg-brand-red text-white flex items-center justify-center flex-shrink-0 shadow-sm">
                 <i data-lucide="eye" class="w-5 h-5"></i>
@@ -786,7 +796,7 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <!-- Pilar 1: Experiencia -->
-            <div class="bg-white rounded-2xl border border-brand-gray-200 p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <div class="bg-white/90 backdrop-blur-[2px] rounded-2xl border border-brand-gray-200 p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
               <div class="w-10 h-10 rounded-xl bg-brand-navy/10 text-brand-navy flex items-center justify-center mb-3.5 flex-shrink-0">
                 <i data-lucide="award" class="w-5 h-5"></i>
               </div>
@@ -797,7 +807,7 @@
             </div>
 
             <!-- Pilar 2: Servicios Garantizados -->
-            <div class="bg-white rounded-2xl border border-brand-gray-200 p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <div class="bg-white/90 backdrop-blur-[2px] rounded-2xl border border-brand-gray-200 p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
               <div class="w-10 h-10 rounded-xl bg-brand-red-light text-brand-red flex items-center justify-center mb-3.5 flex-shrink-0">
                 <i data-lucide="badge-check" class="w-5 h-5"></i>
               </div>
@@ -808,7 +818,7 @@
             </div>
 
             <!-- Pilar 3: Garantía y Devolución -->
-            <div class="bg-white rounded-2xl border border-brand-gray-200 p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <div class="bg-white/90 backdrop-blur-[2px] rounded-2xl border border-brand-gray-200 p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
               <div class="w-10 h-10 rounded-xl bg-brand-emerald-light text-brand-emerald flex items-center justify-center mb-3.5 flex-shrink-0">
                 <i data-lucide="shield-check" class="w-5 h-5"></i>
               </div>
@@ -819,7 +829,7 @@
             </div>
 
             <!-- Pilar 4: Modernos Equipos -->
-            <div class="bg-white rounded-2xl border border-brand-gray-200 p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <div class="bg-white/90 backdrop-blur-[2px] rounded-2xl border border-brand-gray-200 p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
               <div class="w-10 h-10 rounded-xl bg-brand-navy/10 text-brand-navy flex items-center justify-center mb-3.5 flex-shrink-0">
                 <i data-lucide="cpu" class="w-5 h-5"></i>
               </div>
