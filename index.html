@@ -318,6 +318,7 @@
           <a href="#catalogo" class="hover:text-brand-red transition-colors py-1">Catálogo</a>
           <a href="#paquetes" class="hover:text-brand-red transition-colors py-1">Paquetes</a>
           <a href="#beneficios" class="hover:text-brand-red transition-colors py-1">Beneficios</a>
+          <a href="#blog" class="hover:text-brand-red transition-colors py-1">Blog</a>
           <a href="#contacto" class="hover:text-brand-red transition-colors py-1">Contacto</a>
           <a href="https://eshops.mercadolibre.com.ec/PSDIMPORTACIONES" 
              target="_blank" 
@@ -369,6 +370,7 @@
       <a href="#catalogo" class="block px-3 py-2.5 rounded-lg hover:bg-brand-gray-100 hover:text-brand-red text-brand-navy transition-colors">Catálogo</a>
       <a href="#paquetes" class="block px-3 py-2.5 rounded-lg hover:bg-brand-gray-100 hover:text-brand-red text-brand-navy transition-colors">Paquetes y Kits</a>
       <a href="#beneficios" class="block px-3 py-2.5 rounded-lg hover:bg-brand-gray-100 hover:text-brand-red text-brand-navy transition-colors">Beneficios</a>
+      <a href="#blog" class="block px-3 py-2.5 rounded-lg hover:bg-brand-gray-100 hover:text-brand-red text-brand-navy transition-colors">Blog Corporativo</a>
       <a href="#contacto" class="block px-3 py-2.5 rounded-lg hover:bg-brand-gray-100 hover:text-brand-red text-brand-navy transition-colors">Contacto & Cotización</a>
       <a href="https://eshops.mercadolibre.com.ec/PSDIMPORTACIONES" 
          target="_blank" 
@@ -839,6 +841,50 @@
               </p>
             </div>
           </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Sección Blog Corporativo & Recursos Técnicos PSD Importaciones -->
+    <section id="blog" class="py-16 sm:py-24 bg-gradient-to-b from-brand-surface to-white border-t border-brand-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Encabezado y Filtros del Blog -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-6 border-b border-brand-gray-200">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-red">Blog Corporativo & Recursos Técnicos</span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-heading font-extrabold text-brand-navy mt-1 tracking-tight">
+              Guías, Noticias y Consejos de Seguridad y Tecnología
+            </h2>
+            <p class="text-sm sm:text-base text-brand-gray-600 mt-2 leading-relaxed">
+              Artículos técnicos elaborados por nuestro equipo en Ibarra para ayudarte a elegir equipos confiables y optimizar tus sistemas empresariales.
+            </p>
+          </div>
+
+          <div class="mt-6 md:mt-0 flex flex-wrap gap-2" id="blogFilterContainer">
+            <button type="button" onclick="filterBlogCategory('all')" data-blog-cat="all"
+                    class="blog-filter-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-brand-navy text-white shadow-sm">
+              Todos
+            </button>
+            <button type="button" onclick="filterBlogCategory('Videovigilancia')" data-blog-cat="Videovigilancia"
+                    class="blog-filter-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-white text-brand-gray-600 border border-brand-gray-200 hover:border-brand-gray-400">
+              Videovigilancia
+            </button>
+            <button type="button" onclick="filterBlogCategory('Software y SRI')" data-blog-cat="Software y SRI"
+                    class="blog-filter-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-white text-brand-gray-600 border border-brand-gray-200 hover:border-brand-gray-400">
+              Software y SRI
+            </button>
+            <button type="button" onclick="filterBlogCategory('Empresas & TI')" data-blog-cat="Empresas & TI"
+                    class="blog-filter-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-white text-brand-gray-600 border border-brand-gray-200 hover:border-brand-gray-400">
+              Empresas & TI
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid de Artículos Corporativos -->
+        <div id="blogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Renderizado dinámicamente desde BLOG_ARTICLES -->
         </div>
 
       </div>
@@ -1395,6 +1441,62 @@
           </div>
         </div>
 
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Lector de Artículos del Blog Corporativo -->
+  <div id="blogModalBackdrop"
+       class="fixed inset-0 bg-brand-navy/85 backdrop-blur-md z-[105] opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-3 sm:p-6"
+       onclick="if (event.target === this) closeBlogArticle()"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Artículo del Blog Corporativo PSD Importaciones">
+    <div id="blogModalContent"
+         class="relative w-full max-w-2xl bg-white text-brand-navy rounded-3xl border border-brand-gray-200 shadow-2xl overflow-hidden flex flex-col max-h-[92vh] transform scale-95 opacity-0 transition-all duration-300"
+         onclick="event.stopPropagation()">
+      <!-- Header del Lector -->
+      <div class="bg-brand-navy text-white px-5 py-4 border-b border-white/10 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="blogModalCategory" class="px-2.5 py-1 rounded-md bg-brand-red text-white text-[11px] font-bold uppercase tracking-wider flex-shrink-0">
+            Blog
+          </span>
+          <span id="blogModalMeta" class="text-xs text-brand-gray-300 truncate">PSD Importaciones</span>
+        </div>
+        <button type="button" onclick="closeBlogArticle()"
+                class="p-2 rounded-xl text-brand-gray-300 hover:text-white hover:bg-white/10 transition-colors flex-shrink-0"
+                aria-label="Cerrar artículo">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Contenido Scrolleable del Artículo -->
+      <div class="overflow-y-auto flex-grow custom-scrollbar">
+        <div class="aspect-[16/8] w-full bg-brand-gray-100 overflow-hidden">
+          <img id="blogModalImage" src="" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover">
+        </div>
+        <div class="p-5 sm:p-7 space-y-4">
+          <h3 id="blogModalTitle" class="font-heading font-extrabold text-xl sm:text-2xl text-brand-navy leading-snug"></h3>
+          <div class="flex items-center gap-2 text-xs text-brand-gray-500 pb-3 border-b border-brand-gray-100">
+            <i data-lucide="user-check" class="w-4 h-4 text-brand-red"></i>
+            <span>Por <strong class="text-brand-navy">Equipo Técnico PSD Importaciones</strong> • Ibarra, Ecuador</span>
+          </div>
+          <div id="blogModalBody" class="space-y-3 text-sm text-brand-gray-600 leading-relaxed"></div>
+        </div>
+      </div>
+
+      <!-- Footer del Lector con Acciones -->
+      <div class="p-4 border-t border-brand-gray-200 bg-brand-surface flex flex-col sm:flex-row items-center justify-between gap-3">
+        <a href="#contacto" onclick="closeBlogArticle()"
+           class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white border border-brand-gray-300 hover:border-brand-navy text-brand-navy text-xs font-bold transition-colors text-center inline-flex items-center justify-center gap-1.5">
+          <i data-lucide="file-text" class="w-4 h-4 text-brand-red"></i>
+          <span>Solicitar Cotización / Guía 2026</span>
+        </a>
+        <a id="blogModalWhatsAppBtn" href="https://wa.me/593994686658" target="_blank" rel="noopener noreferrer"
+           class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-emerald hover:bg-brand-emerald-hover text-white text-xs font-bold shadow-md transition-all active:scale-95 text-center">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Consultar con un Asesor por WhatsApp</span>
+        </a>
       </div>
     </div>
   </div>
@@ -3211,6 +3313,187 @@
       // Soporte adicional para eventos nativos de HubSpot Forms Embed v4 (.hs-form-frame)
       window.addEventListener('hs-form-event:on-submission:success', () => {
         showHubSpotGuideBox();
+      });
+    })();
+
+    // 8. Blog Corporativo PSD Importaciones (Aislado, Responsive y Sin Afectar Otras Secciones)
+    (function setupCorporateBlog() {
+      const BLOG_ARTICLES = [
+        {
+          id: 1,
+          category: 'Videovigilancia',
+          date: 'Diciembre 2026',
+          readTime: '4 min de lectura',
+          title: 'Cómo elegir entre Kit CCTV Hikvision DVR y Cámaras Wi-Fi 360° para tu hogar o negocio',
+          image: 'img/kit-hikvision.jpg',
+          alt: 'Kit de 4 cámaras CCTV Hikvision DVR vs Cámara Wi-Fi 360 grados en Ibarra',
+          excerpt: 'Comparamos grabación continua 24/7 en disco duro, resistencia exterior IP66, detección humana con IA y qué opción conviene más según tu propiedad.',
+          paragraphs: [
+            'Al invertir en videovigilancia en Ecuador, la primera decisión técnica es definir si necesitas un sistema cableado centralizado (Kit CCTV Hikvision con DVR) o una solución puntual inalámbrica (Cámara Wi-Fi 360° Ezviz).',
+            'Los Kits de 4 Cámaras Hikvision Full HD 1080p destacan para casas completas, locales comerciales, bodegas y oficinas. Al conectarse mediante cableado estructurado hacia un DVR con disco duro especializado (como Western Digital Purple), garantizan grabación continua 24/7 sin depender de la estabilidad del Wi-Fi y permiten monitoreo gratuito desde la app Hik-Connect.',
+            'Por su parte, las Cámaras Wi-Fi 360° Exterior Ezviz son ideales cuando buscas instalación rápida sin cableado largo: ofrecen rotación motorizada panorámica, audio en doble vía, visión nocturna a color, sirena disuasiva y almacenamiento local en tarjeta MicroSD de hasta 512 GB.',
+            'En PSD Importaciones realizamos inspecciones técnicas gratuitas en Ibarra para recomendarte la combinación exacta con garantía local escrita de 1 año y factura electrónica autorizada por el SRI.'
+          ]
+        },
+        {
+          id: 2,
+          category: 'Software y SRI',
+          date: 'Diciembre 2026',
+          readTime: '5 min de lectura',
+          title: 'Facturación Electrónica SRI y Control Biométrico: claves para formalizar y escalar tu PYME',
+          image: 'img/software-psd.jpg',
+          alt: 'Sistema de facturación electrónica SRI Luna POS y control biométrico empresarial',
+          excerpt: 'Integra el sistema LUNA POS con lectores de barras e impresoras térmicas junto a reportes automáticos de asistencia facial para reducir errores administrativos.',
+          paragraphs: [
+            'La transformación digital en los comercios y empresas del norte del Ecuador exige agilidad en caja y cumplimiento estricto con el Servicio de Rentas Internas (SRI). Contar con herramientas integradas evita pérdidas de inventario y reprocesos contables.',
+            'Nuestro Sistema de Facturación Electrónica «LUNA» + Combo POS está preparado para emitir comprobantes electrónicos al instante, controlar inventarios multiempresa, gestionar cuentas por cobrar/pagar y operar con impresoras térmicas Epson de 80 mm y lectores de código de barras USB.',
+            'Complementariamente, los Terminales Biométricos Faciales Hikvision eliminan los registros manuales de entrada y salida. Mediante reconocimiento facial rápido, huella dactilar o tarjeta RFID, exportan reportes exactos para nómina y permiten activar cerraduras eléctricas en accesos restringidos.',
+            'Te acompañamos en todo el proceso: instalación, capacitación de personal y soporte técnico permanente en Ibarra y a nivel nacional.'
+          ]
+        },
+        {
+          id: 3,
+          category: 'Empresas & TI',
+          date: 'Noviembre 2026',
+          readTime: '3 min de lectura',
+          title: 'Plan de Mantenimiento Preventivo: evita caídas de red y pérdidas de información en tu empresa',
+          image: 'img/soporte.jpg',
+          alt: 'Mantenimiento preventivo de computadoras, servidores y redes empresariales en Ibarra',
+          excerpt: 'Checklist técnico para prolongar la vida útil de estaciones de trabajo Core i5 con SSD, optimizar servidores y asegurar respaldos periódicos.',
+          paragraphs: [
+            'La mayoría de paradas operativas en oficinas y puntos de venta se deben a fallas prevenibles: sobrecalentamiento por polvo acumulado, discos saturados, cables de red deteriorados o ausencia de copias de seguridad.',
+            'Un plan de mantenimiento preventivo programado incluye limpieza interna de hardware, renovación de pasta térmica, verificación de salud de unidades SSD, depuración del sistema operativo, auditoría de puntos de red y validación de respaldos críticos.',
+            'Además, equipar tus puestos de trabajo con computadoras de escritorio Core i5 y almacenamiento SSD de 512 GB reduce drásticamente los tiempos de carga en sistemas de facturación, hojas de cálculo y aplicaciones administrativas.',
+            'Consulta nuestros planes mensuales de soporte técnico presencial en Ibarra y asistencia remota en todo el país.'
+          ]
+        }
+      ];
+
+      let currentBlogCategory = 'all';
+
+      function renderBlogArticles() {
+        const blogGrid = document.getElementById('blogGrid');
+        if (!blogGrid) return;
+
+        const filtered = currentBlogCategory === 'all'
+          ? BLOG_ARTICLES
+          : BLOG_ARTICLES.filter(a => a.category === currentBlogCategory);
+
+        blogGrid.innerHTML = '';
+
+        filtered.forEach(article => {
+          const card = document.createElement('article');
+          card.className = 'bg-white rounded-2xl border border-brand-gray-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col cursor-pointer group';
+          card.setAttribute('onclick', `openBlogArticle(${article.id})`);
+          card.innerHTML = `
+            <div class="relative aspect-[16/10] bg-brand-gray-100 overflow-hidden">
+              <img src="${article.image}"
+                   alt="${article.alt}"
+                   loading="lazy"
+                   decoding="async"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
+              <span class="absolute top-3 left-3 bg-brand-navy/90 backdrop-blur-sm text-white text-[11px] font-bold uppercase px-2.5 py-1 rounded-md tracking-wider shadow-sm">
+                ${article.category}
+              </span>
+            </div>
+            <div class="p-5 sm:p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 text-[11px] text-brand-gray-400 font-medium mb-2">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand-red"></i>
+                  <span>${article.date}</span>
+                  <span>•</span>
+                  <span>${article.readTime}</span>
+                </div>
+                <h3 class="font-heading font-extrabold text-base sm:text-lg text-brand-navy leading-snug group-hover:text-brand-red transition-colors line-clamp-2">
+                  ${article.title}
+                </h3>
+                <p class="text-xs sm:text-sm text-brand-gray-500 mt-2.5 line-clamp-3 leading-relaxed">
+                  ${article.excerpt}
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-brand-gray-100 flex items-center justify-between text-xs font-bold text-brand-navy group-hover:text-brand-red transition-colors">
+                <span>Leer artículo completo</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+              </div>
+            </div>
+          `;
+          blogGrid.appendChild(card);
+        });
+
+        if (window.lucide) {
+          window.lucide.createIcons();
+        }
+      }
+
+      window.filterBlogCategory = function(category) {
+        currentBlogCategory = category;
+        document.querySelectorAll('.blog-filter-btn').forEach(btn => {
+          const isMatch = btn.getAttribute('data-blog-cat') === category;
+          if (isMatch) {
+            btn.className = 'blog-filter-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-brand-navy text-white shadow-sm';
+          } else {
+            btn.className = 'blog-filter-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-white text-brand-gray-600 border border-brand-gray-200 hover:border-brand-gray-400';
+          }
+        });
+        renderBlogArticles();
+      };
+
+      window.openBlogArticle = function(articleId) {
+        const article = BLOG_ARTICLES.find(a => a.id === articleId);
+        if (!article) return;
+
+        const backdrop = document.getElementById('blogModalBackdrop');
+        const content = document.getElementById('blogModalContent');
+        const catEl = document.getElementById('blogModalCategory');
+        const metaEl = document.getElementById('blogModalMeta');
+        const imgEl = document.getElementById('blogModalImage');
+        const titleEl = document.getElementById('blogModalTitle');
+        const bodyEl = document.getElementById('blogModalBody');
+        const waBtn = document.getElementById('blogModalWhatsAppBtn');
+
+        if (!backdrop || !content) return;
+
+        if (catEl) catEl.textContent = article.category;
+        if (metaEl) metaEl.textContent = `${article.date} • ${article.readTime}`;
+        if (imgEl) {
+          imgEl.src = article.image;
+          imgEl.alt = article.alt;
+        }
+        if (titleEl) titleEl.textContent = article.title;
+        if (bodyEl) {
+          bodyEl.innerHTML = article.paragraphs.map(p => `<p>${p}</p>`).join('');
+        }
+        if (waBtn) {
+          const msg = encodeURIComponent(`Hola PSD Importaciones, leí su artículo "${article.title}" en el blog corporativo y deseo más asesoría.`);
+          waBtn.href = `https://wa.me/593994686658?text=${msg}`;
+        }
+
+        backdrop.classList.remove('opacity-0', 'pointer-events-none');
+        content.classList.remove('scale-95', 'opacity-0');
+        content.classList.add('scale-100', 'opacity-100');
+        document.body.classList.add('overflow-hidden');
+
+        if (window.lucide) {
+          window.lucide.createIcons();
+        }
+      };
+
+      window.closeBlogArticle = function() {
+        const backdrop = document.getElementById('blogModalBackdrop');
+        const content = document.getElementById('blogModalContent');
+        if (!backdrop || !content) return;
+
+        content.classList.remove('scale-100', 'opacity-100');
+        content.classList.add('scale-95', 'opacity-0');
+        backdrop.classList.add('opacity-0', 'pointer-events-none');
+        document.body.classList.remove('overflow-hidden');
+      };
+
+      document.addEventListener('DOMContentLoaded', renderBlogArticles);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          window.closeBlogArticle();
+        }
       });
     })();
   </script>
